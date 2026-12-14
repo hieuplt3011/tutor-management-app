@@ -13,7 +13,7 @@ import { QueryErrorState } from "@/components/ui/query-error";
 import { useSaveSlip, useSlip, type SlipData } from "@/hooks/queries/use-classroom";
 import { FieldLabel, monthLabel } from "@/components/classroom/shared";
 import { ATTENDANCE_LABELS } from "@/lib/fees";
-import { formatMoneyVND } from "@/lib/time";
+import { formatDateVN, formatMoneyVND } from "@/lib/time";
 import { buildVietQrPayload, toTransferNote } from "@/lib/vietqr";
 
 function shortDate(d: string) {
@@ -56,7 +56,11 @@ function SlipCard({ slip, qr }: { slip: SlipData; qr: string | null }) {
     <div className="w-full overflow-hidden rounded-xl border border-border bg-white text-foreground">
       <div className="bg-primary px-5 py-4 text-white">
         <div className="text-xs font-medium uppercase tracking-wide opacity-80">{t.title || "Phiếu học phí"}</div>
-        <div className="mt-0.5 text-lg font-bold">Phiếu học phí {monthLabel(slip.month).toLowerCase()}</div>
+        <div className="mt-0.5 text-lg font-bold">
+          {slip.from.endsWith("-01")
+            ? `Phiếu học phí ${monthLabel(slip.month).toLowerCase()}`
+            : `Phiếu học phí ${formatDateVN(slip.from)} – ${formatDateVN(slip.to)}`}
+        </div>
       </div>
 
       <div className="space-y-4 px-5 py-4">

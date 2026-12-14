@@ -23,6 +23,8 @@ export class User extends Model<
   declare chargeUnexcused: CreationOptional<boolean>;
   /** Name printed at the top of fee slips, e.g. "Trung Hiếu". Falls back to `name`. */
   declare slipTitle: string | null;
+  /** Day of the month a fee period starts (1–28). 1 = calendar months. */
+  declare billingDay: CreationOptional<number>;
   declare createdAt: CreationOptional<Date>;
   declare updatedAt: CreationOptional<Date>;
 }
@@ -45,6 +47,7 @@ export function initUser(sequelize: Sequelize) {
       defaultFee: { type: DataTypes.DECIMAL(15, 0), allowNull: false, defaultValue: 0 },
       chargeUnexcused: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
       slipTitle: { type: DataTypes.STRING, allowNull: true },
+      billingDay: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 1 },
       createdAt: DataTypes.DATE,
       updatedAt: DataTypes.DATE,
     },

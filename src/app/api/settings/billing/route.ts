@@ -28,6 +28,7 @@ export async function PUT(req: NextRequest) {
       bankHolder: value.bankHolder ? value.bankHolder.toUpperCase() : null,
       defaultFee: value.defaultFee,
       chargeUnexcused: value.chargeUnexcused,
+      billingDay: value.billingDay,
     },
     { where: { id: user.id } }
   );

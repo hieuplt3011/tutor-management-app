@@ -21,6 +21,7 @@ export default function BillingSettingsCard() {
   const [bankHolder, setBankHolder] = useState("");
   const [defaultFee, setDefaultFee] = useState<number | null>(null);
   const [chargeUnexcused, setChargeUnexcused] = useState(false);
+  const [billingDay, setBillingDay] = useState(1);
 
   useEffect(() => {
     if (!data) return;
@@ -30,6 +31,7 @@ export default function BillingSettingsCard() {
     setBankHolder(data.bankHolder ?? "");
     setDefaultFee(data.defaultFee || null);
     setChargeUnexcused(data.chargeUnexcused);
+    setBillingDay(data.billingDay ?? 1);
   }, [data]);
 
   function submit(e: React.FormEvent) {
@@ -43,6 +45,7 @@ export default function BillingSettingsCard() {
         bankHolder: bankHolder.trim() || null,
         defaultFee: defaultFee ?? 0,
         chargeUnexcused,
+        billingDay,
       },
       { onSuccess: () => toast.success("Đã lưu cài đặt học phí"), onError: (err) => toast.error(err.message) }
     );
@@ -82,6 +85,16 @@ export default function BillingSettingsCard() {
           <div>
             <FieldLabel htmlFor="default-fee">Học phí mặc định mỗi buổi</FieldLabel>
             <MoneyInput id="default-fee" value={defaultFee} onChange={setDefaultFee} placeholder="Dùng khi lớp chưa đặt học phí" />
+          </div>
+          <div>
+            <FieldLabel htmlFor="billing-day">Kỳ học phí bắt đầu từ ngày</FieldLabel>
+            <select id="billing-day" className={inputCls} value={billingDay} onChange={(e) => setBillingDay(Number(e.target.value))}>
+              {Array.from({ length: 28 }, (_, i) => i + 1).map((d) => (
+                <option key={d} value={d}>
+                  {d === 1 ? "Ngày 1 (theo tháng dương lịch)" : `Ngày ${d} (đến ngày ${d - 1} tháng sau)`}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-3 py-2.5">
             <div>

@@ -3,7 +3,7 @@ import { requireUser, parseBody, jsonError, findOwnedStudent } from "@/lib/auth-
 import { ClassGroup, Criterion, MonthlySlip } from "@/lib/db/index";
 import { attendanceInRange, getTeacherSettings, scoresFor } from "@/lib/classroom";
 import { resolveFee, summarizeCharges } from "@/lib/fees";
-import { monthRange } from "@/lib/lessons";
+import { billingPeriod } from "@/lib/lessons";
 import { monthSummaryLines } from "@/lib/progress";
 import { bankName } from "@/lib/vietqr";
 import { monthStr, slipUpdateSchema } from "@/lib/validations";
@@ -25,8 +25,8 @@ export async function GET(req: NextRequest) {
   });
   if (!student) return jsonError(404, "Không tìm thấy học sinh");
 
-  const { from, to } = monthRange(month.data);
   const settings = await getTeacherSettings(user.id);
+  const { from, to } = billingPeriod(month.data, settings.billingDay);
   const rows = await attendanceInRange(user.id, from, to, student.id);
   const summary = summarizeCharges(rows, settings.chargeUnexcused);
   const slip = await MonthlySlip.findOne({ where: { studentId: student.id, month: month.data } });
@@ -45,6 +45,8 @@ export async function GET(req: NextRequest) {
   const cls = (student as unknown as { class?: ClassGroup | null }).class ?? null;
   return NextResponse.json({
     month: month.data,
+    from,
+    to,
     student: { id: student.id, name: student.name, deleted: !!student.deletedAt },
     className: cls?.name ?? null,
     lessons: summary.lessons,

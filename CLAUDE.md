@@ -68,7 +68,9 @@ lesson is added. Don't pre-generate lesson rows: editing a class's slots must mo
 
 `Attendance` is one student in one stored lesson (`present` / `excused` / `unexcused`) and carries `fee`, copied from
 `resolveFee(student, class, user default)` when first marked, so a price change never rewrites past months. Monthly fee =
-sum of charged attendance fees (`summarizeCharges()` in `src/lib/fees.ts`); unexcused absences count only when
+sum of charged attendance fees (`summarizeCharges()` in `src/lib/fees.ts`) over a **fee period**, not a calendar month:
+`billingPeriod(month, User.billingDay)` in `src/lib/lessons.ts` (billingDay 15 → "2026-12" is 15/12–14/01; 1 = calendar month).
+The dashboard and slips key periods by the YYYY-MM they start in (`periodOf()`); unexcused absences count only when
 `User.chargeUnexcused` is on, cancelled lessons never count. Totals are always computed, never stored: `MonthlySlip` holds
 only the comment, note and `paidAt` for a student + month. Scores live in `LessonScore` (per attendance × `Criterion`;
 yes/no stored as 1/0) and the day's comment on `Attendance.comment`.
