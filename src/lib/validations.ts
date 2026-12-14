@@ -174,4 +174,5 @@ export const billingSettingsSchema = z.object({
   bankHolder: z.string().trim().max(120).nullable(),
   defaultFee: money,
   chargeUnexcused: z.boolean(),
+  billingDay: z.number().int().min(1, "Ngày từ 1 đến 28").max(28, "Ngày từ 1 đến 28").default(1),
 });

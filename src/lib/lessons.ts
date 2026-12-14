@@ -58,6 +58,35 @@ export function monthRange(month: string): { from: string; to: string } {
   return { from: `${month}-01`, to: `${month}-${String(last).padStart(2, "0")}` };
 }
 
+/** Clamp a fee-period start day to 1–28 so every month has that day. */
+export function clampBillingDay(day: number | null | undefined): number {
+  const d = Math.trunc(Number(day) || 1);
+  return Math.min(28, Math.max(1, d));
+}
+
+/**
+ * The fee period named by `month` (YYYY-MM). It starts on `startDay` of that
+ * month and ends the day before `startDay` of the next month, so with
+ * startDay 15, "2026-12" runs 2026-12-15 → 2027-01-14. startDay 1 is the
+ * calendar month.
+ */
+export function billingPeriod(month: string, startDay: number): { from: string; to: string } {
+  const day = clampBillingDay(startDay);
+  if (day === 1) return monthRange(month);
+  const [y, m] = month.split("-").map(Number);
+  const next = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`;
+  const dd = (n: number) => String(n).padStart(2, "0");
+  return { from: `${month}-${dd(day)}`, to: `${next}-${dd(day - 1)}` };
+}
+
+/** The YYYY-MM of the fee period that contains `date`. */
+export function periodOf(date: string, startDay: number): string {
+  const day = clampBillingDay(startDay);
+  const [y, m, d] = date.split("-").map(Number);
+  if (d >= day) return date.slice(0, 7);
+  return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
+}
+
 export function expandLessons(
   slots: SlotLike[],
   stored: StoredLesson[],

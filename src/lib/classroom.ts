@@ -7,7 +7,7 @@ import { Op, type Transaction } from "sequelize";
 import {
   Attendance, ClassGroup, ClassSchedule, Criterion, Lesson, LessonScore, MonthlySlip, Student, User,
 } from "@/lib/db/index";
-import { expandLessons, type LessonView } from "@/lib/lessons";
+import { clampBillingDay, expandLessons, type LessonView } from "@/lib/lessons";
 import { summarizeCharges, type AttendanceStatus, type MonthSummary } from "@/lib/fees";
 import { vnWeekday } from "@/lib/time";
 
@@ -19,6 +19,8 @@ export interface TeacherSettings {
   bankHolder: string | null;
   defaultFee: number;
   chargeUnexcused: boolean;
+  /** Day of the month each fee period starts, 1–28. */
+  billingDay: number;
 }
 
 export async function getTeacherSettings(userId: number): Promise<TeacherSettings> {
@@ -31,6 +33,7 @@ export async function getTeacherSettings(userId: number): Promise<TeacherSetting
     bankHolder: u?.bankHolder ?? null,
     defaultFee: Number(u?.defaultFee ?? 0),
     chargeUnexcused: u?.chargeUnexcused ?? false,
+    billingDay: clampBillingDay(u?.billingDay),
   };
 }
 

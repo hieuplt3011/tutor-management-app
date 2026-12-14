@@ -1,16 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { CalendarDays, CircleDollarSign, Plus, Search, Sun, Users, Wallet } from "lucide-react";
-import { useDashboard } from "@/hooks/queries/use-classroom";
+import { useBillingSettings, useDashboard } from "@/hooks/queries/use-classroom";
 import { QueryErrorState } from "@/components/ui/query-error";
 import { Button } from "@/components/ui/button";
 import AddStudentDialog from "@/components/students/AddStudentDialog";
 import FeeSlipDialog from "@/components/slips/FeeSlipDialog";
 import {
-  AttendanceBadge, Card, ClassDot, MonthPicker, PageBody, PageHeader, PaidBadge, monthLabel,
+  AttendanceBadge, Card, ClassDot, MonthPicker, PageBody, PageHeader, PaidBadge, periodLabel,
 } from "@/components/classroom/shared";
+import { periodOf } from "@/lib/lessons";
 import { formatDateVN, formatMoneyVND, todayVN, vnDayName, vnWeekday } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
@@ -56,6 +57,18 @@ export default function DashboardClient() {
   const [classFilter, setClassFilter] = useState<string>("all");
   const [slipFor, setSlipFor] = useState<number | null>(null);
   const [addOpen, setAddOpen] = useState(false);
+  const { data: billing } = useBillingSettings();
+  const billingDay = billing?.billingDay ?? 1;
+  // Open on the fee period that contains today once the start day is known,
+  // unless the user has already moved the picker.
+  const picked = useRef(false);
+  useEffect(() => {
+    if (billing && !picked.current) setMonth(periodOf(today, billing.billingDay));
+  }, [billing, today]);
+  const pickMonth = (m: string) => {
+    picked.current = true;
+    setMonth(m);
+  };
   const { data, isLoading, isError, refetch } = useDashboard(month);
 
   const rows = useMemo(() => {
@@ -68,13 +81,13 @@ export default function DashboardClient() {
     );
   }, [data, q, classFilter]);
 
-  const isCurrentMonth = month === today.slice(0, 7);
+  const isCurrentMonth = month === periodOf(today, billingDay);
   const tiles = data?.tiles;
 
   return (
     <div className="flex h-full flex-col overflow-hidden">
       <PageHeader title="Tổng quan" subtitle={`${vnDayName(vnWeekday(today))}, ${formatDateVN(today)}`}>
-        <MonthPicker month={month} onChange={setMonth} />
+        <MonthPicker month={month} onChange={pickMonth} billingDay={billingDay} />
       </PageHeader>
 
       <PageBody>
@@ -91,11 +104,11 @@ export default function DashboardClient() {
                 label={`Tổng năm ${month.slice(0, 4)}`}
                 value={tiles ? formatMoneyVND(tiles.year) : "…"}
                 tone="slate"
-                hint={`Tháng 1 – ${Number(month.slice(5))}`}
+                hint={billingDay === 1 ? `Tháng 1 – ${Number(month.slice(5))}` : `Kỳ tháng 1 – ${Number(month.slice(5))}`}
               />
               <Tile
                 icon={CircleDollarSign}
-                label={monthLabel(month)}
+                label={periodLabel(month, billingDay)}
                 value={tiles ? formatMoneyVND(tiles.month) : "…"}
                 tone="blue"
               />
@@ -106,7 +119,7 @@ export default function DashboardClient() {
                 value={tiles ? formatMoneyVND(tiles.unpaid) : "…"}
                 tone="yellow"
                 className="col-span-2 lg:col-span-1"
-                hint={tiles ? `${tiles.unpaidCount} học sinh · ${monthLabel(month)}` : undefined}
+                hint={tiles ? `${tiles.unpaidCount} học sinh · ${periodLabel(month, billingDay)}` : undefined}
               />
             </div>
 

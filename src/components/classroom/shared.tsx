@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { AttendanceStatus } from "@/lib/fees";
+import { billingPeriod } from "@/lib/lessons";
 
 /** Sticky page header used by the class, attendance, schedule and dashboard screens. */
 export function PageHeader({
@@ -44,7 +45,24 @@ export function monthLabel(month: string): string {
   return `Tháng ${Number(m)}/${y}`;
 }
 
-export function MonthPicker({ month, onChange }: { month: string; onChange: (m: string) => void }) {
+/** "15/12 – 14/01/2027" for a fee period, or "Tháng 12/2026" when it is a calendar month. */
+export function periodLabel(month: string, billingDay: number): string {
+  const { from, to } = billingPeriod(month, billingDay);
+  if (from.endsWith("-01")) return monthLabel(month);
+  const dm = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
+  return `${dm(from)} – ${dm(to)}/${to.slice(0, 4)}`;
+}
+
+export function MonthPicker({
+  month,
+  onChange,
+  billingDay = 1,
+}: {
+  month: string;
+  onChange: (m: string) => void;
+  /** When set, the label shows the fee period that starts on this day. */
+  billingDay?: number;
+}) {
   return (
     <div className="flex items-center gap-1 rounded-xl border border-border bg-white p-1">
       <button
@@ -55,7 +73,7 @@ export function MonthPicker({ month, onChange }: { month: string; onChange: (m: 
       >
         <ChevronLeft size={16} />
       </button>
-      <span className="min-w-[104px] text-center text-sm font-medium">{monthLabel(month)}</span>
+      <span className="min-w-[104px] text-center text-sm font-medium">{periodLabel(month, billingDay)}</span>
       <button
         type="button"
         aria-label="Tháng sau"

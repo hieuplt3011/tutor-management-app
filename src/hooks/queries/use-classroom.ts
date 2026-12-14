@@ -111,6 +111,9 @@ export interface DashboardRow {
 
 export interface DashboardData {
   month: string
+  from: string
+  to: string
+  billingDay: number
   today: string
   tiles: { students: number; year: number; month: number; today: number; unpaid: number; unpaidCount: number }
   classes: Array<{ id: number; name: string; color: string | null }>
@@ -119,6 +122,9 @@ export interface DashboardData {
 
 export interface SlipData {
   month: string
+  /** First and last day of the fee period (YYYY-MM-DD). */
+  from: string
+  to: string
   student: { id: number; name: string; deleted: boolean }
   className: string | null
   lessons: number
@@ -165,6 +171,7 @@ export interface BillingSettings {
   bankHolder: string | null
   defaultFee: number
   chargeUnexcused: boolean
+  billingDay: number
 }
 
 // ── Invalidation ─────────────────────────────────────────────────────────

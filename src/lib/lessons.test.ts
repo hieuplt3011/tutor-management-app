@@ -1,11 +1,45 @@
 import { describe, expect, it } from "vitest";
-import { eachDate, expandLessons, monthRange } from "./lessons";
+import { billingPeriod, clampBillingDay, eachDate, expandLessons, monthRange, periodOf } from "./lessons";
 
 describe("monthRange", () => {
   it("handles month lengths and leap years", () => {
     expect(monthRange("2026-12")).toEqual({ from: "2026-12-01", to: "2026-12-31" });
     expect(monthRange("2028-02")).toEqual({ from: "2028-02-01", to: "2028-02-29" });
     expect(monthRange("2026-02").to).toBe("2026-02-28");
+  });
+});
+
+describe("billingPeriod", () => {
+  it("is the calendar month when the period starts on the 1st", () => {
+    expect(billingPeriod("2026-12", 1)).toEqual(monthRange("2026-12"));
+  });
+  it("runs from the start day to the day before it next month", () => {
+    expect(billingPeriod("2026-12", 15)).toEqual({ from: "2026-12-15", to: "2027-01-14" });
+    expect(billingPeriod("2026-01", 15)).toEqual({ from: "2026-01-15", to: "2026-02-14" });
+    expect(billingPeriod("2026-01", 28)).toEqual({ from: "2026-01-28", to: "2026-02-27" });
+  });
+  it("clamps the start day to 1–28", () => {
+    expect(clampBillingDay(31)).toBe(28);
+    expect(clampBillingDay(0)).toBe(1);
+    expect(clampBillingDay(null)).toBe(1);
+  });
+});
+
+describe("periodOf", () => {
+  it("finds the period that contains a date", () => {
+    expect(periodOf("2026-12-14", 15)).toBe("2026-11");
+    expect(periodOf("2026-12-15", 15)).toBe("2026-12");
+    expect(periodOf("2027-01-14", 15)).toBe("2026-12");
+    expect(periodOf("2027-01-03", 15)).toBe("2026-12");
+    expect(periodOf("2026-12-01", 1)).toBe("2026-12");
+  });
+  it("tiles the year with no gaps or overlaps", () => {
+    for (let d = "2026-01-01"; d <= "2027-12-31"; ) {
+      const p = billingPeriod(periodOf(d, 15), 15);
+      expect(d >= p.from && d <= p.to).toBe(true);
+      const dt = new Date(d + "T00:00:00Z"); dt.setUTCDate(dt.getUTCDate() + 1);
+      d = dt.toISOString().slice(0, 10);
+    }
   });
 });
 

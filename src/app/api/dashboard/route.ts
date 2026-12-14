@@ -5,7 +5,7 @@ import {
   attendanceInRange, getTeacherSettings, ownedStudents, slipsForMonth, summarizeByStudent,
 } from "@/lib/classroom";
 import { isCharged, resolveFee } from "@/lib/fees";
-import { monthRange } from "@/lib/lessons";
+import { billingPeriod, periodOf } from "@/lib/lessons";
 import { todayVN } from "@/lib/time";
 import { monthStr } from "@/lib/validations";
 
@@ -14,7 +14,8 @@ export const dynamic = "force-dynamic";
 
 /**
  * Dashboard tiles and the student table for one month.
- * This month = sum of monthly fees; this year = January to the selected month;
+ * Months are fee periods (see billingPeriod): this month = sum of the period's fees;
+ * this year = January's period to the selected one;
  * today = fees from today's marks; unpaid = this month's fees not marked paid.
  */
 export async function GET(req: NextRequest) {
@@ -22,16 +23,16 @@ export async function GET(req: NextRequest) {
   if (response) return response;
 
   const today = todayVN();
-  const parsed = monthStr.safeParse(req.nextUrl.searchParams.get("month") ?? today.slice(0, 7));
+  const settings = await getTeacherSettings(user.id);
+  const parsed = monthStr.safeParse(req.nextUrl.searchParams.get("month") ?? periodOf(today, settings.billingDay));
   if (!parsed.success) return jsonError(400, "Tháng không hợp lệ");
   const month = parsed.data;
-  const { from, to } = monthRange(month);
-
-  const settings = await getTeacherSettings(user.id);
+  const { from, to } = billingPeriod(month, settings.billingDay);
+  const yearFrom = billingPeriod(`${month.slice(0, 4)}-01`, settings.billingDay).from;
   const [students, classes, yearRows, todayRows] = await Promise.all([
     ownedStudents(user.id, true),
     ClassGroup.findAll({ where: { createdBy: user.id }, attributes: ["id", "name", "color", "feePerLesson", "deletedAt"] }),
-    attendanceInRange(user.id, `${month.slice(0, 4)}-01-01`, to),
+    attendanceInRange(user.id, yearFrom, to),
     attendanceInRange(user.id, today, today),
   ]);
   const monthRows = yearRows.filter((r) => r.date >= from);
@@ -68,6 +69,9 @@ export async function GET(req: NextRequest) {
 
   return NextResponse.json({
     month,
+    from,
+    to,
+    billingDay: settings.billingDay,
     today,
     tiles: {
       students: students.filter((s) => !s.deletedAt).length,
