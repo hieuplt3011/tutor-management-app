@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireUser, parseBody, jsonError, findOwnedStudent } from "@/lib/auth-helpers";
-import { StudentSchedule, Bill, BillSession } from "@/lib/db/index";
+import { requireUser, parseBody, jsonError, findOwnedStudent, findOwnedClass } from "@/lib/auth-helpers";
+import { StudentSchedule, Bill, BillSession, ClassGroup } from "@/lib/db/index";
 import { studentSchema } from "@/lib/validations";
 
 export const runtime = "nodejs";
@@ -16,6 +16,7 @@ export async function GET(_: NextRequest, { params }: { params: Promise<{ id: st
     includeDeleted: true,
     include: [
       { model: StudentSchedule, as: "schedules" },
+      { model: ClassGroup, as: "class", attributes: ["id", "name", "color", "feePerLesson"], required: false },
       {
         model: Bill,
         as: "bills",
@@ -42,6 +43,10 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
   const { value, response: badBody } = await parseBody(req, studentSchema);
   if (badBody) return badBody;
+
+  if (value.classId && !(await findOwnedClass(user.id, value.classId))) {
+    return jsonError(400, "Lớp không tồn tại");
+  }
 
   await student.update(value);
   return NextResponse.json(student);

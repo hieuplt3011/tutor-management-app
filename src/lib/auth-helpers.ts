@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { ZodError, type ZodTypeAny, type z } from "zod";
 import type { FindOptions } from "sequelize";
 import { auth } from "../../auth";
-import { Bill, Student } from "@/lib/db/index";
+import { Bill, ClassGroup, Student } from "@/lib/db/index";
 
 export interface SessionUser {
   id: number;
@@ -96,6 +96,24 @@ export async function findOwnedBill(
     ...rest,
     where: {
       id: billId,
+      createdBy: userId,
+      ...(includeDeleted ? {} : { deletedAt: null }),
+    },
+  });
+}
+
+export async function findOwnedClass(
+  userId: number,
+  id: string | number,
+  options: Omit<FindOptions, "where"> & { includeDeleted?: boolean } = {}
+) {
+  const { includeDeleted = false, ...rest } = options;
+  const classId = asId(id);
+  if (classId === null) return null;
+  return ClassGroup.findOne({
+    ...rest,
+    where: {
+      id: classId,
       createdBy: userId,
       ...(includeDeleted ? {} : { deletedAt: null }),
     },

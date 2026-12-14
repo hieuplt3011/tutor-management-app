@@ -91,9 +91,9 @@ export function DatePicker({ value, onChange, placeholder = "Chọn ngày", styl
             type="button"
             style={{
               width: "100%", height: 40, padding: "0 12px",
-              background: "#FFF8FA", border: "1px solid #ECC8D0",
+              background: "#F8FAFC", border: "1px solid #E2E8F0",
               borderRadius: 10, textAlign: "left", cursor: "pointer",
-              fontSize: 14, color: displayValue ? "#2C1820" : "#C4A0A8",
+              fontSize: 14, color: displayValue ? "#0F172A" : "#94A3B8",
               display: "flex", alignItems: "center",
               ...style,
             }}
@@ -107,8 +107,8 @@ export function DatePicker({ value, onChange, placeholder = "Chọn ngày", styl
         align="start"
         style={{
           width: 300, padding: 20, borderRadius: 20,
-          border: "1px solid #F4D8DE",
-          boxShadow: "0 8px 32px rgba(232,120,138,0.12)",
+          border: "1px solid #E2E8F0",
+          boxShadow: "0 8px 32px rgba(37,99,235,0.12)",
           background: "white",
         }}
       >
@@ -120,7 +120,7 @@ export function DatePicker({ value, onChange, placeholder = "Chọn ngày", styl
           >
             <ChevronLeft size={16} color="#6B7280" />
           </button>
-          <span style={{ fontWeight: 700, fontSize: 15, color: "#2C1820" }}>
+          <span style={{ fontWeight: 700, fontSize: 15, color: "#0F172A" }}>
             Tháng {viewMonth + 1} {viewYear}
           </span>
           <button
@@ -134,7 +134,7 @@ export function DatePicker({ value, onChange, placeholder = "Chọn ngày", styl
         {/* Day-of-week headers */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", marginBottom: 6 }}>
           {VN_DAYS.map((d) => (
-            <div key={d} style={{ textAlign: "center", fontSize: 12, fontWeight: 600, color: "#A87888", padding: "4px 0" }}>
+            <div key={d} style={{ textAlign: "center", fontSize: 12, fontWeight: 600, color: "#64748B", padding: "4px 0" }}>
               {d}
             </div>
           ))}
@@ -154,8 +154,8 @@ export function DatePicker({ value, onChange, placeholder = "Chọn ngày", styl
                   height: 36, width: "100%", border: "none", cursor: "pointer",
                   borderRadius: 8, fontSize: 13,
                   fontWeight: isSelected || isToday ? 700 : 400,
-                  background: isSelected ? "#E8788A" : isToday ? "#FFE8EC" : "transparent",
-                  color: isSelected ? "white" : isToday ? "#E8788A" : c.current ? "#2C1820" : "#D4A0B0",
+                  background: isSelected ? "#2563EB" : isToday ? "#DBEAFE" : "transparent",
+                  color: isSelected ? "white" : isToday ? "#2563EB" : c.current ? "#0F172A" : "#94A3B8",
                   transition: "background 100ms ease",
                 }}
               >

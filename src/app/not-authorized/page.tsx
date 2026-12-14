@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotAuthorizedPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-50 to-rose-100">
+    <div className="min-h-screen flex items-center justify-center bg-background">
       <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-sm text-center">
         <div className="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
           <span className="text-red-500 text-2xl">&#x2717;</span>

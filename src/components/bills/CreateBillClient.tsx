@@ -121,7 +121,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
     padding: isMobile ? "0 16px" : "0 32px",
     display: "flex",
     alignItems: "center",
-    borderBottom: "1px solid #F4D8DE",
+    borderBottom: "1px solid #E2E8F0",
     background: "rgba(255,255,255,0.92)",
     backdropFilter: "blur(12px)",
     position: "sticky",
@@ -141,7 +141,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
         }}
       >
         <div style={hdrStyle} />
-        <div style={{ padding: isMobile ? 16 : 32, color: "#A87888" }}>Đang tải...</div>
+        <div style={{ padding: isMobile ? 16 : 32, color: "#64748B" }}>Đang tải...</div>
       </div>
     );
   }
@@ -166,11 +166,11 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
               display: "flex",
               alignItems: "center",
               gap: 4,
-              background: "#FFF0F3",
-              border: "1px solid #F4D8DE",
+              background: "#EFF6FF",
+              border: "1px solid #E2E8F0",
               borderRadius: 8,
               padding: "5px 12px",
-              color: "#A87888",
+              color: "#64748B",
               fontSize: 13,
               textDecoration: "none",
               fontWeight: 500,
@@ -178,8 +178,8 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
           >
             <ChevronLeft size={14} /> {student.name}
           </Link>
-          <span style={{ color: "#E0C0C8", fontSize: 16 }}>/</span>
-          <span style={{ fontWeight: 700, color: "#2C1820", fontSize: 15 }}>
+          <span style={{ color: "#CBD5E1", fontSize: 16 }}>/</span>
+          <span style={{ fontWeight: 700, color: "#0F172A", fontSize: 15 }}>
             Tạo hóa đơn mới
           </span>
         </div>
@@ -196,14 +196,14 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
               style={{
                 background: "white",
                 borderRadius: 20,
-                border: "1px solid #F4D8DE",
+                border: "1px solid #E2E8F0",
                 padding: 24,
               }}
             >
               <h2
                 style={{
                   fontWeight: 700,
-                  color: "#2C1820",
+                  color: "#0F172A",
                   fontSize: 15,
                   marginBottom: 20,
                 }}
@@ -219,7 +219,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                     style={{
                       display: "block",
                       fontSize: 13,
-                      color: "#2C1820",
+                      color: "#0F172A",
                       marginBottom: 6,
                       fontWeight: 500,
                     }}
@@ -232,8 +232,8 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                     value={sessionCount}
                     onChange={(e) => setSessionCount(e.target.value)}
                     style={{
-                      background: "#FFF8FA",
-                      borderColor: "#ECC8D0",
+                      background: "#F8FAFC",
+                      borderColor: "#E2E8F0",
                       borderRadius: 10,
                     }}
                   />
@@ -243,7 +243,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                     style={{
                       display: "block",
                       fontSize: 13,
-                      color: "#2C1820",
+                      color: "#0F172A",
                       marginBottom: 6,
                       fontWeight: 500,
                     }}
@@ -257,13 +257,13 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                     onChange={(e) => setTotalAmount(e.target.value)}
                     placeholder="1500000"
                     style={{
-                      background: "#FFF8FA",
-                      borderColor: "#ECC8D0",
+                      background: "#F8FAFC",
+                      borderColor: "#E2E8F0",
                       borderRadius: 10,
                     }}
                   />
                   {formattedAmount && (
-                    <p style={{ fontSize: 12, color: "#E8788A", marginTop: 4 }}>
+                    <p style={{ fontSize: 12, color: "#2563EB", marginTop: 4 }}>
                       {formattedAmount}
                     </p>
                   )}
@@ -273,7 +273,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                     style={{
                       display: "block",
                       fontSize: 13,
-                      color: "#2C1820",
+                      color: "#0F172A",
                       marginBottom: 6,
                       fontWeight: 500,
                     }}
@@ -292,7 +292,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                     style={{
                       display: "block",
                       fontSize: 13,
-                      color: "#2C1820",
+                      color: "#0F172A",
                       marginBottom: 6,
                       fontWeight: 500,
                     }}
@@ -305,8 +305,8 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                     rows={3}
                     placeholder="Ghi chú..."
                     style={{
-                      background: "#FFF8FA",
-                      borderColor: "#ECC8D0",
+                      background: "#F8FAFC",
+                      borderColor: "#E2E8F0",
                       borderRadius: 10,
                     }}
                   />
@@ -321,8 +321,8 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                 width: "100%",
                 height: 48,
                 background: saving
-                  ? "#F4D8DE"
-                  : "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                  ? "#E2E8F0"
+                  : "#2563EB",
                 color: "white",
                 border: "none",
                 borderRadius: 14,
@@ -341,7 +341,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
             style={{
               background: "white",
               borderRadius: 20,
-              border: "1px solid #F4D8DE",
+              border: "1px solid #E2E8F0",
               overflow: "hidden",
             }}
           >
@@ -355,12 +355,12 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                 padding: "20px 24px 16px",
               }}
             >
-              <h2 style={{ fontWeight: 700, color: "#2C1820", fontSize: 15 }}>
+              <h2 style={{ fontWeight: 700, color: "#0F172A", fontSize: 15 }}>
                 Các buổi học (tự động tạo)
               </h2>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <span
-                  style={{ fontSize: 13, color: "#E8788A", fontWeight: 600 }}
+                  style={{ fontSize: 13, color: "#2563EB", fontWeight: 600 }}
                 >
                   {sessions.length} buổi
                 </span>
@@ -371,11 +371,11 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                       display: "flex",
                       alignItems: "center",
                       gap: 5,
-                      background: isEditing ? "#E8788A" : "#FFF0F3",
-                      border: isEditing ? "none" : "1px solid #F4D8DE",
+                      background: isEditing ? "#2563EB" : "#EFF6FF",
+                      border: isEditing ? "none" : "1px solid #E2E8F0",
                       borderRadius: 8,
                       padding: "5px 12px",
-                      color: isEditing ? "white" : "#A87888",
+                      color: isEditing ? "white" : "#64748B",
                       fontSize: 12,
                       fontWeight: 600,
                       cursor: "pointer",
@@ -399,7 +399,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
               <p
                 style={{
                   fontSize: 13,
-                  color: "#C4A0A8",
+                  color: "#94A3B8",
                   textAlign: "center",
                   padding: "32px 24px",
                 }}
@@ -415,7 +415,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                   <div
                     key={i}
                     style={{
-                      borderBottom: "1px solid #FDE8EC",
+                      borderBottom: "1px solid #EFF6FF",
                       padding: isEditing ? "12px 20px" : "0",
                     }}
                   >
@@ -423,12 +423,12 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                       /* Edit card */
                       <>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                          <span style={{ fontSize: 12, fontWeight: 700, color: "#E8788A", letterSpacing: "0.04em" }}>
+                          <span style={{ fontSize: 12, fontWeight: 700, color: "#2563EB", letterSpacing: "0.04em" }}>
                             BUỔI {i + 1}
                           </span>
                           <button
                             onClick={() => removeSession(i)}
-                            style={{ background: "none", border: "none", cursor: "pointer", color: "#F4A0B0", padding: 4 }}
+                            style={{ background: "none", border: "none", cursor: "pointer", color: "#93C5FD", padding: 4 }}
                           >
                             <Trash2 size={15} />
                           </button>
@@ -450,14 +450,14 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                           >
                             <button type="button" style={{
                               flex: 1, height: 42, padding: "0 12px",
-                              background: "#FFF8FA", border: "1px solid #ECC8D0",
-                              borderRadius: 10, fontSize: 13, color: "#2C1820",
+                              background: "#F8FAFC", border: "1px solid #E2E8F0",
+                              borderRadius: 10, fontSize: 13, color: "#0F172A",
                               cursor: "pointer", textAlign: "center",
                             }}>
                               {s.startTime}
                             </button>
                           </TimePicker>
-                          <span style={{ display: "flex", alignItems: "center", color: "#C4A0A8", fontSize: 14, flexShrink: 0 }}>→</span>
+                          <span style={{ display: "flex", alignItems: "center", color: "#94A3B8", fontSize: 14, flexShrink: 0 }}>→</span>
                           <TimePicker
                             label="Kết thúc"
                             value={s.endTime}
@@ -468,8 +468,8 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                           >
                             <button type="button" style={{
                               flex: 1, height: 42, padding: "0 12px",
-                              background: "#FFF8FA", border: "1px solid #ECC8D0",
-                              borderRadius: 10, fontSize: 13, color: "#2C1820",
+                              background: "#F8FAFC", border: "1px solid #E2E8F0",
+                              borderRadius: 10, fontSize: 13, color: "#0F172A",
                               cursor: "pointer", textAlign: "center",
                             }}>
                               {s.endTime}
@@ -480,10 +480,10 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                     ) : (
                       /* View row */
                       <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 20px" }}>
-                        <span style={{ fontSize: 13, fontWeight: 700, color: "#E8788A", width: 20, flexShrink: 0 }}>{i + 1}</span>
+                        <span style={{ fontSize: 13, fontWeight: 700, color: "#2563EB", width: 20, flexShrink: 0 }}>{i + 1}</span>
                         <div style={{ flex: 1 }}>
-                          <div style={{ fontSize: 14, fontWeight: 600, color: "#2C1820" }}>{formatDateVN(s.scheduledDate)}</div>
-                          <div style={{ fontSize: 12, color: "#A87888", marginTop: 2 }}>{s.startTime} – {s.endTime}</div>
+                          <div style={{ fontSize: 14, fontWeight: 600, color: "#0F172A" }}>{formatDateVN(s.scheduledDate)}</div>
+                          <div style={{ fontSize: 12, color: "#64748B", marginTop: 2 }}>{s.startTime} – {s.endTime}</div>
                         </div>
                       </div>
                     )}
@@ -495,8 +495,8 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                     style={{
                       display: "flex", alignItems: "center", gap: 6,
                       margin: "12px 20px", padding: "10px 14px",
-                      background: "#FFF0F3", border: "1px dashed #F4D8DE",
-                      borderRadius: 10, color: "#E8788A", fontSize: 13,
+                      background: "#EFF6FF", border: "1px dashed #E2E8F0",
+                      borderRadius: 10, color: "#2563EB", fontSize: 13,
                       fontWeight: 600, cursor: "pointer",
                       width: "calc(100% - 40px)", justifyContent: "center",
                     }}
@@ -516,18 +516,18 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                   }}
                 >
                   <thead>
-                    <tr style={{ background: "#FFF0F3" }}>
-                      <th style={{ textAlign: "left", padding: "12px 0 12px 24px", fontSize: 11, fontWeight: 700, color: "#E8788A", letterSpacing: "0.06em", width: 48 }}>#</th>
-                      <th style={{ textAlign: "left", padding: "12px 0", fontSize: 11, fontWeight: 700, color: "#E8788A", letterSpacing: "0.06em" }}>NGÀY</th>
-                      <th style={{ textAlign: "left", padding: "12px 0", fontSize: 11, fontWeight: 700, color: "#E8788A", letterSpacing: "0.06em" }}>BẮT ĐẦU</th>
-                      <th style={{ textAlign: "left", padding: "12px 24px 12px 0", fontSize: 11, fontWeight: 700, color: "#E8788A", letterSpacing: "0.06em" }}>KẾT THÚC</th>
+                    <tr style={{ background: "#EFF6FF" }}>
+                      <th style={{ textAlign: "left", padding: "12px 0 12px 24px", fontSize: 11, fontWeight: 700, color: "#2563EB", letterSpacing: "0.06em", width: 48 }}>#</th>
+                      <th style={{ textAlign: "left", padding: "12px 0", fontSize: 11, fontWeight: 700, color: "#2563EB", letterSpacing: "0.06em" }}>NGÀY</th>
+                      <th style={{ textAlign: "left", padding: "12px 0", fontSize: 11, fontWeight: 700, color: "#2563EB", letterSpacing: "0.06em" }}>BẮT ĐẦU</th>
+                      <th style={{ textAlign: "left", padding: "12px 24px 12px 0", fontSize: 11, fontWeight: 700, color: "#2563EB", letterSpacing: "0.06em" }}>KẾT THÚC</th>
                       {isEditing && <th style={{ width: 48, padding: "12px 24px 12px 0" }} />}
                     </tr>
                   </thead>
                   <tbody>
                     {sessions.map((s, i) => (
-                      <tr key={i} style={{ background: "white", borderBottom: "1px solid #FDE8EC" }}>
-                        <td style={{ padding: "16px 0 16px 24px", color: "#E8788A", fontWeight: 700, fontSize: 13 }}>{i + 1}</td>
+                      <tr key={i} style={{ background: "white", borderBottom: "1px solid #EFF6FF" }}>
+                        <td style={{ padding: "16px 0 16px 24px", color: "#2563EB", fontWeight: 700, fontSize: 13 }}>{i + 1}</td>
                         {isEditing ? (
                           <>
                             <td style={{ padding: "8px 16px 8px 0" }}>
@@ -535,23 +535,23 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                             </td>
                             <td style={{ padding: "8px 16px 8px 0" }}>
                               <TimePicker label="Bắt đầu" value={s.startTime} onChange={(v) => updateSession(i, "startTime", v)} onConfirm={() => setOpenPicker(null)} open={openPicker === `${i}-start`} onOpenChange={(o) => setOpenPicker(o ? `${i}-start` : null)}>
-                                <button type="button" style={{ height: 44, padding: "0 12px", minWidth: 80, background: "#FFF8FA", border: "1px solid #ECC8D0", borderRadius: 10, fontSize: 13, color: "#2C1820", cursor: "pointer", textAlign: "left" }}>{s.startTime}</button>
+                                <button type="button" style={{ height: 44, padding: "0 12px", minWidth: 80, background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: 10, fontSize: 13, color: "#0F172A", cursor: "pointer", textAlign: "left" }}>{s.startTime}</button>
                               </TimePicker>
                             </td>
                             <td style={{ padding: "8px 24px 8px 0" }}>
                               <TimePicker label="Kết thúc" value={s.endTime} onChange={(v) => updateSession(i, "endTime", v)} onConfirm={() => setOpenPicker(null)} open={openPicker === `${i}-end`} onOpenChange={(o) => setOpenPicker(o ? `${i}-end` : null)}>
-                                <button type="button" style={{ height: 44, padding: "0 12px", minWidth: 80, background: "#FFF8FA", border: "1px solid #ECC8D0", borderRadius: 10, fontSize: 13, color: "#2C1820", cursor: "pointer", textAlign: "left" }}>{s.endTime}</button>
+                                <button type="button" style={{ height: 44, padding: "0 12px", minWidth: 80, background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: 10, fontSize: 13, color: "#0F172A", cursor: "pointer", textAlign: "left" }}>{s.endTime}</button>
                               </TimePicker>
                             </td>
                             <td style={{ padding: "8px 24px 8px 0", textAlign: "center" }}>
-                              <button onClick={() => removeSession(i)} style={{ background: "none", border: "none", cursor: "pointer", color: "#F4A0B0", padding: 4 }}><Trash2 size={15} /></button>
+                              <button onClick={() => removeSession(i)} style={{ background: "none", border: "none", cursor: "pointer", color: "#93C5FD", padding: 4 }}><Trash2 size={15} /></button>
                             </td>
                           </>
                         ) : (
                           <>
-                            <td style={{ padding: "16px 16px 16px 0", color: "#2C1820", fontSize: 14 }}>{formatDateVN(s.scheduledDate)}</td>
-                            <td style={{ padding: "16px 16px 16px 0", color: "#2C1820", fontSize: 14 }}>{s.startTime}</td>
-                            <td style={{ padding: "16px 24px 16px 0", color: "#2C1820", fontSize: 14 }}>{s.endTime}</td>
+                            <td style={{ padding: "16px 16px 16px 0", color: "#0F172A", fontSize: 14 }}>{formatDateVN(s.scheduledDate)}</td>
+                            <td style={{ padding: "16px 16px 16px 0", color: "#0F172A", fontSize: 14 }}>{s.startTime}</td>
+                            <td style={{ padding: "16px 24px 16px 0", color: "#0F172A", fontSize: 14 }}>{s.endTime}</td>
                           </>
                         )}
                       </tr>
@@ -564,8 +564,8 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                     style={{
                       display: "flex", alignItems: "center", gap: 6,
                       margin: "12px 24px", padding: "8px 14px",
-                      background: "#FFF0F3", border: "1px dashed #F4D8DE",
-                      borderRadius: 10, color: "#E8788A", fontSize: 13,
+                      background: "#EFF6FF", border: "1px dashed #E2E8F0",
+                      borderRadius: 10, color: "#2563EB", fontSize: 13,
                       fontWeight: 600, cursor: "pointer",
                       width: "calc(100% - 48px)", justifyContent: "center",
                     }}

@@ -1,176 +1,145 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { FieldLabel, MoneyInput } from "@/components/classroom/shared";
 import { useCreateStudent } from "@/hooks/queries/use-students";
+import { useClasses } from "@/hooks/queries/use-classroom";
+import { formatMoneyVND } from "@/lib/time";
 
 interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   onCreated: () => void;
+  /** Stay on the current screen instead of opening the new student's profile. */
+  stayOnPage?: boolean;
+  defaultClassId?: number | null;
 }
 
-const inputStyle: React.CSSProperties = {
-  width: "100%", background: "#FFF8FA", border: "1px solid #F4D8DE",
-  borderRadius: "12px", padding: "9px 12px", fontSize: "14px",
-  color: "#2C1820", outline: "none", fontFamily: "inherit",
+const inputCls =
+  "h-10 w-full rounded-xl border border-input bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+const EMPTY = {
+  name: "",
+  classId: null as number | null,
+  feePerLesson: null as number | null,
+  parentName: "",
+  parentPhone: "",
+  phone: "",
+  subject: "english" as "english" | "chinese",
 };
 
-const labelStyle: React.CSSProperties = {
-  display: "block", fontSize: "12px", fontWeight: 500, color: "#6B4858", marginBottom: "6px",
-};
-
-export default function AddStudentDialog({ open, onOpenChange, onCreated }: Props) {
+export default function AddStudentDialog({ open, onOpenChange, onCreated, stayOnPage = false, defaultClassId = null }: Props) {
   const router = useRouter();
-  const [form, setForm] = useState({ name: "", phone: "", subject: "english", address: "", type: "offline" });
+  const { data: classes } = useClasses();
+  const [form, setForm] = useState(EMPTY);
   const { mutate: createStudent, isPending: saving } = useCreateStudent();
 
-  async function submit(e: React.FormEvent) {
+  // Reset only when the dialog opens: a background refetch of classes must not wipe what was typed.
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (open && !wasOpen.current) setForm({ ...EMPTY, classId: defaultClassId ?? classes?.[0]?.id ?? null });
+    wasOpen.current = open;
+  }, [open, defaultClassId, classes]);
+
+  const cls = classes?.find((c) => c.id === form.classId);
+
+  function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.name.trim()) { toast.error("Tên học sinh không được trống"); return; }
+    if (!form.name.trim()) {
+      toast.error("Tên học sinh không được trống");
+      return;
+    }
     createStudent(
-      { ...form, birthday: "", notes: "", parentName: "", parentPhone: "" },
+      {
+        name: form.name.trim(),
+        phone: form.phone,
+        subject: form.subject,
+        address: "",
+        type: "offline",
+        birthday: "",
+        notes: "",
+        parentName: form.parentName,
+        parentPhone: form.parentPhone,
+        classId: form.classId,
+        feePerLesson: form.feePerLesson,
+      },
       {
         onSuccess: (student) => {
           toast.success("Đã thêm học sinh");
           onCreated();
-          router.push(`/students/${student.id}`);
+          if (!stayOnPage) router.push(`/students/${student.id}`);
         },
-        onError: () => toast.error("Thêm học sinh thất bại"),
+        onError: (err) => toast.error(err.message || "Thêm học sinh thất bại"),
       }
     );
   }
-
-  const isEnglish = form.subject === "english";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Thêm học sinh mới</DialogTitle>
+          <DialogDescription>Học phí lấy theo lớp, trừ khi bạn nhập học phí riêng.</DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          {/* Name */}
+        <form onSubmit={submit} className="grid gap-3">
           <div>
-            <label style={labelStyle}>
-              Họ và tên <span style={{ color: "#dc2626" }}>*</span>
-            </label>
-            <input
-              style={inputStyle}
-              type="text"
-              placeholder="Nguyễn Văn A"
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-              onFocus={(e) => { e.target.style.borderColor = "#E8788A"; e.target.style.boxShadow = "0 0 0 3px rgba(232,120,138,0.20)"; }}
-              onBlur={(e) => { e.target.style.borderColor = "#F4D8DE"; e.target.style.boxShadow = "none"; }}
-            />
+            <FieldLabel htmlFor="st-name">Họ và tên <span className="text-destructive">*</span></FieldLabel>
+            <input id="st-name" className={inputCls} placeholder="Nguyễn Huyền Trang" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           </div>
-
-          {/* Subject toggle */}
-          <div>
-            <label style={{ ...labelStyle, marginBottom: "8px" }}>Môn học</label>
-            <div style={{ display: "flex", gap: "8px" }}>
-              <button
-                type="button"
-                onClick={() => setForm({ ...form, subject: "english" })}
-                style={{
-                  flex: 1, padding: "8px 0", borderRadius: "6px", cursor: "pointer", fontSize: "13px",
-                  ...(isEnglish
-                    ? { background: "rgba(59,111,212,0.12)", color: "#3b6fd4", border: "1px solid rgba(59,111,212,0.25)", fontWeight: 600 }
-                    : { background: "#FFF8FA", color: "#A87888", border: "1px solid #F4D8DE", fontWeight: 400 })
-                }}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <FieldLabel htmlFor="st-class">Lớp</FieldLabel>
+              <select
+                id="st-class"
+                className={inputCls}
+                value={form.classId ?? ""}
+                onChange={(e) => setForm({ ...form, classId: e.target.value ? Number(e.target.value) : null })}
               >
-                Tiếng Anh
-              </button>
-              <button
-                type="button"
-                onClick={() => setForm({ ...form, subject: "chinese" })}
-                style={{
-                  flex: 1, padding: "8px 0", borderRadius: "6px", cursor: "pointer", fontSize: "13px",
-                  ...(!isEnglish
-                    ? { background: "rgba(220,38,38,0.10)", color: "#dc2626", border: "1px solid rgba(220,38,38,0.22)", fontWeight: 600 }
-                    : { background: "#FFF8FA", color: "#A87888", border: "1px solid #F4D8DE", fontWeight: 400 })
-                }}
-              >
-                Tiếng Trung
-              </button>
+                <option value="">Chưa xếp lớp</option>
+                {classes?.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </div>
+            <div>
+              <FieldLabel htmlFor="st-fee">Học phí riêng mỗi buổi</FieldLabel>
+              <MoneyInput
+                id="st-fee"
+                value={form.feePerLesson}
+                onChange={(v) => setForm({ ...form, feePerLesson: v })}
+                placeholder={cls ? `Theo lớp: ${formatMoneyVND(cls.feePerLesson)}` : "Không bắt buộc"}
+              />
             </div>
           </div>
-
-          {/* Type toggle */}
-          <div>
-            <label style={{ ...labelStyle, marginBottom: "8px" }}>Hình thức học</label>
-            <div style={{ display: "flex", gap: "8px" }}>
-              {(["offline", "online"] as const).map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setForm({ ...form, type: t })}
-                  style={{
-                    flex: 1, padding: "8px 0", borderRadius: "6px", cursor: "pointer", fontSize: "13px",
-                    ...(form.type === t
-                      ? { background: t === "online" ? "rgba(46,125,50,0.10)" : "rgba(230,81,0,0.10)", color: t === "online" ? "#2E7D32" : "#E65100", border: `1px solid ${t === "online" ? "rgba(46,125,50,0.25)" : "rgba(230,81,0,0.25)"}`, fontWeight: 600 }
-                      : { background: "#FFF8FA", color: "#A87888", border: "1px solid #F4D8DE", fontWeight: 400 })
-                  }}
-                >
-                  {t === "offline" ? "Offline" : "Online"}
-                </button>
-              ))}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <FieldLabel htmlFor="st-parent">Phụ huynh</FieldLabel>
+              <input id="st-parent" className={inputCls} placeholder="Chị Lan" value={form.parentName} onChange={(e) => setForm({ ...form, parentName: e.target.value })} />
+            </div>
+            <div>
+              <FieldLabel htmlFor="st-parent-phone">SĐT phụ huynh</FieldLabel>
+              <input id="st-parent-phone" inputMode="tel" className={inputCls} placeholder="0901 234 567" value={form.parentPhone} onChange={(e) => setForm({ ...form, parentPhone: e.target.value })} />
             </div>
           </div>
-
-          {/* Phone */}
-          <div>
-            <label style={labelStyle}>Số điện thoại</label>
-            <input
-              style={inputStyle}
-              type="text"
-              placeholder="0901 234 567"
-              value={form.phone}
-              onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              onFocus={(e) => { e.target.style.borderColor = "#E8788A"; e.target.style.boxShadow = "0 0 0 3px rgba(232,120,138,0.20)"; }}
-              onBlur={(e) => { e.target.style.borderColor = "#F4D8DE"; e.target.style.boxShadow = "none"; }}
-            />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <FieldLabel htmlFor="st-phone">SĐT học sinh</FieldLabel>
+              <input id="st-phone" inputMode="tel" className={inputCls} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+            </div>
+            <div>
+              <FieldLabel htmlFor="st-subject">Môn học</FieldLabel>
+              <select id="st-subject" className={inputCls} value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value as "english" | "chinese" })}>
+                <option value="english">Tiếng Anh</option>
+                <option value="chinese">Tiếng Trung</option>
+              </select>
+            </div>
           </div>
-
-          {/* Address */}
-          <div>
-            <label style={labelStyle}>Địa chỉ</label>
-            <input
-              style={inputStyle}
-              type="text"
-              placeholder="123 Đường ABC, Quận X..."
-              value={form.address}
-              onChange={(e) => setForm({ ...form, address: e.target.value })}
-              onFocus={(e) => { e.target.style.borderColor = "#E8788A"; e.target.style.boxShadow = "0 0 0 3px rgba(232,120,138,0.20)"; }}
-              onBlur={(e) => { e.target.style.borderColor = "#F4D8DE"; e.target.style.boxShadow = "none"; }}
-            />
-          </div>
-
-          {/* Buttons */}
-          <div style={{ display: "flex", gap: "10px", marginTop: "4px" }}>
-            <button
-              type="button"
-              onClick={() => onOpenChange(false)}
-              style={{ flex: 1, background: "#FFF8FA", color: "#6B4858", border: "1px solid #F4D8DE", borderRadius: "8px", padding: "10px 0", fontSize: "13px", fontWeight: 500, cursor: "pointer" }}
-            >
-              Hủy
-            </button>
-            <button
-              type="submit"
-              disabled={saving}
-              style={{ flex: 2, background: "linear-gradient(135deg,#E8788A,#F0A0B0)", color: "white", border: "none", borderRadius: "10px", padding: "10px 0", fontSize: "13px", fontWeight: 600, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1 }}
-            >
-              {saving ? "Đang lưu..." : "Thêm học sinh"}
-            </button>
+          <div className="flex justify-end gap-2 pt-1">
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Huỷ</Button>
+            <Button type="submit" disabled={saving}>{saving ? "Đang lưu..." : "Thêm học sinh"}</Button>
           </div>
         </form>
       </DialogContent>

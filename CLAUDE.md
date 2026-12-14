@@ -18,8 +18,8 @@ yarn set-password <email> <password> [name]   # Set a user's password (argv-base
 
 CI runs `typecheck → lint → test → build` before deploying (`.github/workflows/deploy.yml`).
 
-Tests cover the pure logic only — `src/lib/time.ts`, `generateSessions.ts`, `report.ts`, and the zod
-schemas in `validations.ts`. There is no component or route test harness.
+Tests cover the pure logic only — `src/lib/time.ts`, `generateSessions.ts`, `report.ts`, `lessons.ts`,
+`fees.ts`, `progress.ts`, `vietqr.ts`, and the zod schemas in `validations.ts`. There is no component or route test harness.
 
 ## Architecture
 
@@ -58,6 +58,26 @@ Soft-deleting a student hides them from forward-looking views only (student list
 Unauthenticated redirects are built in `auth.config.ts` from the public host (`x-forwarded-host`/`Host`, see `src/lib/public-url.ts`) with a relative `callbackUrl`, because the standalone server sees `0.0.0.0:3000` behind the proxy.
 
 Invoices are attributed to exactly one month (`billMonth()` in `src/lib/report.ts`: start date, else earliest session), so an invoice spanning two months is not counted twice. Monthly report: `GET /api/report?month=YYYY-MM`. All-time totals + bill list + chart series: `GET /api/report?scope=all` via `computeAllTimeReport()`. Report charts use pinned `@tanstack/charts` (client-only components under `src/components/report/charts/`).
+
+### Classes, attendance and fees
+
+Group teaching runs on `ClassGroup` (table `classes`) → `ClassSchedule` (weekly slots). Lessons are **virtual** until something
+happens to them: `expandLessons()` in `src/lib/lessons.ts` merges slots with stored `Lesson` rows (stored wins on the same
+class + date + start time). A row is stored when attendance is taken (`ensureLesson()`), a lesson is cancelled, or an extra
+lesson is added. Don't pre-generate lesson rows: editing a class's slots must move its future lessons.
+
+`Attendance` is one student in one stored lesson (`present` / `excused` / `unexcused`) and carries `fee`, copied from
+`resolveFee(student, class, user default)` when first marked, so a price change never rewrites past months. Monthly fee =
+sum of charged attendance fees (`summarizeCharges()` in `src/lib/fees.ts`); unexcused absences count only when
+`User.chargeUnexcused` is on, cancelled lessons never count. Totals are always computed, never stored: `MonthlySlip` holds
+only the comment, note and `paidAt` for a student + month. Scores live in `LessonScore` (per attendance × `Criterion`;
+yes/no stored as 1/0) and the day's comment on `Attendance.comment`.
+
+Server queries shared by these routes are in `src/lib/classroom.ts` and scope by `createdBy` like the ownership helpers
+(`findOwnedClass()` in `auth-helpers.ts`). Fee slips build an EMVCo VietQR payload locally (`src/lib/vietqr.ts`) and render it
+with `qrcode`; the slip is exported to PNG with `html-to-image`, so it must not contain cross-origin images.
+
+The invoice (`Bill`) flow is unchanged and still powers `/report` and the old per-student calendar at `/calendar/sessions`.
 
 ### Timezones
 

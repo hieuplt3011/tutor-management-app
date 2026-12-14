@@ -8,7 +8,9 @@ import type { StudentForm } from "@/hooks/queries/use-students";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { ChevronLeft, Pencil, Plus, X, Trash2 } from "lucide-react";
+import { ChevronLeft, LineChart, Pencil, Plus, X, Trash2 } from "lucide-react";
+import { useClasses } from "@/hooks/queries/use-classroom";
+import { ClassDot, MoneyInput } from "@/components/classroom/shared";
 import { QueryErrorState } from "@/components/ui/query-error";
 import { Input } from "@/components/ui/input";
 import {
@@ -42,15 +44,15 @@ const labelStyle: React.CSSProperties = {
   display: "block",
   fontSize: 11,
   fontWeight: 600,
-  color: "#C4A0A8",
+  color: "#94A3B8",
   textTransform: "uppercase",
   letterSpacing: "0.06em",
   marginBottom: 4,
 };
 
 const inputStyle: React.CSSProperties = {
-  background: "#FFF8FA",
-  borderColor: "#ECC8D0",
+  background: "#F8FAFC",
+  borderColor: "#E2E8F0",
   borderRadius: 10,
 };
 
@@ -66,6 +68,8 @@ function studentToForm(s: StudentDetail): StudentForm {
     notes: s.notes ?? "",
     color: s.color ?? DEFAULT_COLOR,
     type: s.type ?? "offline",
+    classId: s.classId ?? null,
+    feePerLesson: s.feePerLesson === null || s.feePerLesson === undefined ? null : Number(s.feePerLesson),
   };
 }
 
@@ -74,7 +78,7 @@ const hdrStyle: React.CSSProperties = {
   padding: "0 32px",
   display: "flex",
   alignItems: "center",
-  borderBottom: "1px solid #F4D8DE",
+  borderBottom: "1px solid #E2E8F0",
   background: "rgba(255,255,255,0.92)",
   backdropFilter: "blur(12px)",
   position: "sticky",
@@ -100,6 +104,7 @@ export default function StudentDetailClient({
   const { mutate: removeScheduleMutation } = useRemoveSchedule(studentId);
   const { mutate: editScheduleMutation } = useEditSchedule(studentId);
 
+  const { data: classes } = useClasses();
   const [form, setForm] = useState<StudentForm | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [addPicker, setAddPicker] = useState<AddPicker | null>(null);
@@ -216,7 +221,7 @@ export default function StudentDetailClient({
             onRetry={() => refetchStudent()}
           />
         ) : (
-          <div style={{ padding: 32, color: "#A87888" }}>Đang tải...</div>
+          <div style={{ padding: 32, color: "#64748B" }}>Đang tải...</div>
         )}
       </div>
     );
@@ -261,11 +266,11 @@ export default function StudentDetailClient({
                 display: "flex",
                 alignItems: "center",
                 gap: 4,
-                background: "#FFF0F3",
-                border: "1px solid #F4D8DE",
+                background: "#EFF6FF",
+                border: "1px solid #E2E8F0",
                 borderRadius: 8,
                 padding: "5px 12px",
-                color: "#A87888",
+                color: "#64748B",
                 fontSize: 13,
                 textDecoration: "none",
                 fontWeight: 500,
@@ -277,7 +282,7 @@ export default function StudentDetailClient({
             <Link href={`/students/${studentId}/bills/new`}>
               <button
                 style={{
-                  background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                  background: "#2563EB",
                   color: "white",
                   border: "none",
                   borderRadius: 10,
@@ -299,7 +304,7 @@ export default function StudentDetailClient({
             style={{
               fontSize: 17,
               fontWeight: 700,
-              color: "#2C1820",
+              color: "#0F172A",
               paddingLeft: 2,
               lineHeight: 1.3,
             }}
@@ -316,11 +321,11 @@ export default function StudentDetailClient({
                 display: "flex",
                 alignItems: "center",
                 gap: 4,
-                background: "#FFF0F3",
-                border: "1px solid #F4D8DE",
+                background: "#EFF6FF",
+                border: "1px solid #E2E8F0",
                 borderRadius: 8,
                 padding: "5px 12px",
-                color: "#A87888",
+                color: "#64748B",
                 fontSize: 13,
                 textDecoration: "none",
                 fontWeight: 500,
@@ -329,8 +334,8 @@ export default function StudentDetailClient({
             >
               <ChevronLeft size={14} /> Học sinh
             </Link>
-            <span style={{ color: "#E0C0C8", fontSize: 16 }}>/</span>
-            <span style={{ fontWeight: 700, color: "#2C1820", fontSize: 15 }}>
+            <span style={{ color: "#CBD5E1", fontSize: 16 }}>/</span>
+            <span style={{ fontWeight: 700, color: "#0F172A", fontSize: 15 }}>
               {student.name}
             </span>
           </div>
@@ -338,7 +343,7 @@ export default function StudentDetailClient({
           <Link href={`/students/${studentId}/bills/new`}>
             <button
               style={{
-                background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                background: "#2563EB",
                 color: "white",
                 border: "none",
                 borderRadius: 10,
@@ -362,7 +367,7 @@ export default function StudentDetailClient({
         <div
           style={{
             display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap",
-            background: "#FFF1F2", borderBottom: "1px solid #FECDD3", padding: "10px 20px",
+            background: "#FEF2F2", borderBottom: "1px solid #FECACA", padding: "10px 20px",
             fontSize: 13, color: "#9F1239",
           }}
         >
@@ -371,7 +376,7 @@ export default function StudentDetailClient({
             onClick={restoreStudent}
             disabled={restoringStudent}
             style={{
-              background: "#E8788A", color: "white", border: "none", borderRadius: 8,
+              background: "#2563EB", color: "white", border: "none", borderRadius: 8,
               padding: "6px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer",
             }}
           >
@@ -393,7 +398,7 @@ export default function StudentDetailClient({
           style={{
             background: "white",
             borderRadius: 16,
-            border: "1px solid #F4D8DE",
+            border: "1px solid #E2E8F0",
             padding: 24,
             marginBottom: 20,
           }}
@@ -411,7 +416,7 @@ export default function StudentDetailClient({
               style={{
                 fontWeight: 700,
                 fontSize: 16,
-                color: "#2C1820",
+                color: "#0F172A",
                 margin: 0,
                 flexShrink: 0,
               }}
@@ -434,9 +439,9 @@ export default function StudentDetailClient({
                     alignItems: "center",
                     gap: 6,
                     fontSize: 13,
-                    color: "#A87888",
-                    background: "#FFF0F3",
-                    border: "1px solid #F4D8DE",
+                    color: "#64748B",
+                    background: "#EFF6FF",
+                    border: "1px solid #E2E8F0",
                     borderRadius: 8,
                     padding: "5px 10px",
                     cursor: "pointer",
@@ -453,7 +458,7 @@ export default function StudentDetailClient({
                   <button
                     style={{
                       fontSize: 12,
-                      color: "#F07888",
+                      color: "#3B82F6",
                       background: "none",
                       border: "none",
                       cursor: "pointer",
@@ -476,7 +481,7 @@ export default function StudentDetailClient({
                     <AlertDialogCancel>Huỷ</AlertDialogCancel>
                     <AlertDialogAction
                       onClick={deleteStudent}
-                      style={{ background: "#E11D48", color: "white" }}
+                      style={{ background: "#DC2626", color: "white" }}
                     >
                       Xoá
                     </AlertDialogAction>
@@ -523,6 +528,25 @@ export default function StudentDetailClient({
                 </Select>
               </div>
               <div>
+                <span style={labelStyle}>Lớp</span>
+                <select
+                  value={form.classId ?? ""}
+                  onChange={(e) => updateForm({ classId: e.target.value ? Number(e.target.value) : null })}
+                  className="h-10 w-full rounded-[10px] border border-input bg-[#F8FAFC] px-3 text-sm"
+                >
+                  <option value="">Chưa xếp lớp</option>
+                  {classes?.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                </select>
+              </div>
+              <div>
+                <span style={labelStyle}>Học phí riêng mỗi buổi</span>
+                <MoneyInput
+                  value={form.feePerLesson}
+                  onChange={(v) => updateForm({ feePerLesson: v })}
+                  placeholder="Để trống: theo học phí của lớp"
+                />
+              </div>
+              <div>
                 <span style={labelStyle}>Số điện thoại</span>
                 <Input
                   value={form.phone}
@@ -553,7 +577,7 @@ export default function StudentDetailClient({
                 <div
                   style={{
                     display: "flex",
-                    background: "#F8F0F4",
+                    background: "#F1F5F9",
                     borderRadius: 10,
                     padding: 3,
                     gap: 2,
@@ -574,7 +598,7 @@ export default function StudentDetailClient({
                         cursor: "pointer",
                         transition: "all 120ms ease",
                         background: form.type === t ? "white" : "transparent",
-                        color: form.type === t ? "#2C1820" : "#A87888",
+                        color: form.type === t ? "#0F172A" : "#64748B",
                         boxShadow:
                           form.type === t
                             ? "0 1px 4px rgba(0,0,0,0.08)"
@@ -608,7 +632,7 @@ export default function StudentDetailClient({
                   onClick={saveStudent}
                   disabled={saving}
                   style={{
-                    background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                    background: "#2563EB",
                     color: "white",
                     border: "none",
                     borderRadius: 8,
@@ -625,8 +649,8 @@ export default function StudentDetailClient({
                   onClick={cancelEdit}
                   style={{
                     background: "white",
-                    color: "#A87888",
-                    border: "1px solid #F4D8DE",
+                    color: "#64748B",
+                    border: "1px solid #E2E8F0",
                     borderRadius: 8,
                     padding: "7px 16px",
                     fontWeight: 500,
@@ -650,9 +674,33 @@ export default function StudentDetailClient({
               <div>
                 <span style={labelStyle}>Họ và tên</span>
                 <div
-                  style={{ fontSize: 15, fontWeight: 600, color: "#2C1820" }}
+                  style={{ fontSize: 15, fontWeight: 600, color: "#0F172A" }}
                 >
                   {student.name || "—"}
+                </div>
+              </div>
+              <div>
+                <span style={labelStyle}>Lớp · học phí mỗi buổi</span>
+                <div style={{ fontSize: 15, color: "#0F172A", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  {student.class ? (
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                      <ClassDot color={student.class.color} />
+                      {student.class.name}
+                    </span>
+                  ) : (
+                    <span style={{ color: "#64748B" }}>Chưa xếp lớp</span>
+                  )}
+                  <span style={{ color: "#64748B" }}>·</span>
+                  <span>
+                    {student.feePerLesson !== null && student.feePerLesson !== undefined
+                      ? `${formatMoneyVND(student.feePerLesson)} (riêng)`
+                      : student.class
+                        ? formatMoneyVND(student.class.feePerLesson)
+                        : "—"}
+                  </span>
+                  <Link href={`/students/${studentId}/progress`} style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 13, color: "#2563EB", fontWeight: 500 }}>
+                    <LineChart size={14} /> Xem tiến bộ
+                  </Link>
                 </div>
               </div>
               <div>
@@ -700,20 +748,20 @@ export default function StudentDetailClient({
               </div>
               <div>
                 <span style={labelStyle}>Số điện thoại</span>
-                <div style={{ fontSize: 15, color: "#2C1820" }}>
+                <div style={{ fontSize: 15, color: "#0F172A" }}>
                   {student.phone || "—"}
                 </div>
               </div>
               <div>
                 <span style={labelStyle}>Địa chỉ</span>
-                <div style={{ fontSize: 15, color: "#2C1820" }}>
+                <div style={{ fontSize: 15, color: "#0F172A" }}>
                   {student.address || "—"}
                 </div>
               </div>
               {student.birthday && (
                 <div>
                   <span style={labelStyle}>Ngày sinh</span>
-                  <div style={{ fontSize: 15, color: "#2C1820" }}>
+                  <div style={{ fontSize: 15, color: "#0F172A" }}>
                     {formatDateVN(student.birthday)}
                   </div>
                 </div>
@@ -740,7 +788,7 @@ export default function StudentDetailClient({
             style={{
               marginTop: 24,
               paddingTop: 20,
-              borderTop: "1px solid #F9F0F2",
+              borderTop: "1px solid #F8FAFC",
             }}
           >
             <span style={labelStyle}>Màu trên lịch</span>

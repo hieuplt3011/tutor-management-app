@@ -18,8 +18,8 @@ import {
 } from "@/hooks/queries/use-students";
 
 const AVATAR_COLORS = [
-  "#6BA8F0", "#F07888", "#7ECBA0", "#B088F0",
-  "#F0A860", "#60C8D8", "#E8C860", "#F09090",
+  "#60A5FA", "#2563EB", "#4ADE80", "#16A34A",
+  "#F59E0B", "#14B8A6", "#FBBF24", "#64748B",
 ];
 
 function getAvatarColor(name: string): string {
@@ -37,7 +37,7 @@ function initial(name: string): string {
 function getHdrStyle(isMobile: boolean): React.CSSProperties {
   return {
     height: "64px", padding: isMobile ? "0 16px" : "0 32px", display: "flex", alignItems: "center",
-    borderBottom: "1px solid #F4D8DE", background: "rgba(255,255,255,0.92)",
+    borderBottom: "1px solid #E2E8F0", background: "rgba(255,255,255,0.92)",
     backdropFilter: "blur(12px)", position: "sticky", top: 0, zIndex: 10, flexShrink: 0,
   };
 }
@@ -92,12 +92,12 @@ export default function StudentsClient() {
       {/* Sticky header */}
       <div style={getHdrStyle(isMobile)}>
         <div style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <h1 style={{ fontSize: "20px", fontWeight: 600, color: "#2C1820", letterSpacing: "-0.4px", margin: 0 }}>Học sinh</h1>
+          <h1 style={{ fontSize: "20px", fontWeight: 600, color: "#0F172A", letterSpacing: "-0.4px", margin: 0 }}>Học sinh</h1>
           <button
             onClick={() => setShowAdd(true)}
             style={{
               display: "flex", alignItems: "center", gap: "6px",
-              background: "linear-gradient(135deg,#E8788A,#F0A0B0)", color: "white",
+              background: "#2563EB", color: "white",
               border: "none", borderRadius: "10px", padding: "9px 16px",
               fontSize: "14px", fontWeight: 500, cursor: "pointer",
             }}
@@ -120,9 +120,9 @@ export default function StudentsClient() {
               onClick={() => setShowDeleted(val)}
               style={{
                 padding: "6px 14px", borderRadius: "9999px", fontSize: "13px", fontWeight: 500, cursor: "pointer",
-                border: "1px solid #F4D8DE",
-                background: showDeleted === val ? "#E8788A" : "white",
-                color: showDeleted === val ? "white" : "#6B4858",
+                border: "1px solid #E2E8F0",
+                background: showDeleted === val ? "#2563EB" : "white",
+                color: showDeleted === val ? "white" : "#475569",
               }}
             >
               {label}
@@ -141,9 +141,9 @@ export default function StudentsClient() {
               placeholder="Tìm theo tên, số điện thoại..."
               value={inputValue}
               onChange={(e) => onSearch(e.target.value)}
-              style={{ width: "100%", background: "#FFF8FA", border: "1px solid #F4D8DE", borderRadius: "12px", padding: "9px 12px 9px 34px", fontSize: "14px", color: "#2C1820", outline: "none", fontFamily: "inherit" }}
-              onFocus={(e) => { e.target.style.borderColor = "#E8788A"; e.target.style.boxShadow = "0 0 0 3px rgba(232,120,138,0.20)"; }}
-              onBlur={(e) => { e.target.style.borderColor = "#F4D8DE"; e.target.style.boxShadow = "none"; }}
+              style={{ width: "100%", background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: "12px", padding: "9px 12px 9px 34px", fontSize: "14px", color: "#0F172A", outline: "none", fontFamily: "inherit" }}
+              onFocus={(e) => { e.target.style.borderColor = "#2563EB"; e.target.style.boxShadow = "0 0 0 3px rgba(37,99,235,0.20)"; }}
+              onBlur={(e) => { e.target.style.borderColor = "#E2E8F0"; e.target.style.boxShadow = "none"; }}
             />
           </div>
         </div>
@@ -152,17 +152,17 @@ export default function StudentsClient() {
         {isMobile ? (
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             {loading ? (
-              <div style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>Đang tải...</div>
+              <div style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#64748B" }}>Đang tải...</div>
             ) : isError ? (
               <QueryErrorState message="Không tải được danh sách học sinh" onRetry={() => refetch()} compact />
             ) : !students.length ? (
-              <div style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>{emptyText}</div>
+              <div style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#64748B" }}>{emptyText}</div>
             ) : students.map((s) => (
               <div
                 key={s.id}
                 onClick={() => router.push(`/students/${s.id}`)}
                 style={{
-                  background: "white", border: "1px solid #F4D8DE", borderRadius: "12px",
+                  background: "white", border: "1px solid #E2E8F0", borderRadius: "12px",
                   padding: "14px 16px", display: "flex", alignItems: "center", gap: "12px",
                   cursor: "pointer",
                 }}
@@ -173,16 +173,16 @@ export default function StudentsClient() {
                 </div>
                 {/* Name + subject badge */}
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: "14px", fontWeight: 600, color: "#2C1820", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</div>
+                  <div style={{ fontSize: "14px", fontWeight: 600, color: "#0F172A", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</div>
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "3px" }}>
-                    <SubjectBadge subject={s.subject} />
-                    {s.phone && <span style={{ fontSize: "12px", color: "#A87888", fontFamily: "monospace" }}>{s.phone}</span>}
+                    {s.class ? <span style={{ fontSize: "12px", color: "#475569" }}>{s.class.name}</span> : <SubjectBadge subject={s.subject} />}
+                    {s.phone && <span style={{ fontSize: "12px", color: "#64748B", fontFamily: "monospace" }}>{s.phone}</span>}
                   </div>
                 </div>
                 {/* Bill count + chevron */}
                 <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
                   {(s.bills?.length ?? 0) > 0 && (
-                    <span style={{ fontSize: "12px", color: "#A87888" }}>{s.bills?.length} hóa đơn</span>
+                    <span style={{ fontSize: "12px", color: "#64748B" }}>{s.bills?.length} hóa đơn</span>
                   )}
                   {showDeleted ? (
                     <button aria-label="Khôi phục" title="Khôi phục" disabled={restoring}
@@ -191,35 +191,35 @@ export default function StudentsClient() {
                   ) : (
                     <button aria-label="Xoá học sinh" title="Xoá học sinh"
                       onClick={(e) => { e.stopPropagation(); setToDelete(s); }}
-                      style={iconBtn("#E11D48", "#FFF1F2", "#FECDD3")}><Trash2 size={14} /></button>
+                      style={iconBtn("#DC2626", "#FEF2F2", "#FECACA")}><Trash2 size={14} /></button>
                   )}
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div style={{ background: "white", border: "1px solid #F4D8DE", borderRadius: "12px", overflow: "hidden" }}>
+          <div style={{ background: "white", border: "1px solid #E2E8F0", borderRadius: "12px", overflow: "hidden" }}>
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
-                <tr style={{ background: "#FFF8FA" }}>
-                  {["Tên học sinh", "Môn học", "SĐT", "Số hóa đơn", "Thao tác"].map((h) => (
-                    <th key={h} style={{ padding: "10px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px" }}>{h}</th>
+                <tr style={{ background: "#F8FAFC" }}>
+                  {["Tên học sinh", "Lớp", "SĐT", "Số hóa đơn", "Thao tác"].map((h) => (
+                    <th key={h} style={{ padding: "10px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#64748B", textTransform: "uppercase", letterSpacing: "0.5px" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {loading ? (
-                  <tr><td colSpan={5} style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>Đang tải...</td></tr>
+                  <tr><td colSpan={5} style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#64748B" }}>Đang tải...</td></tr>
                 ) : isError ? (
                   <tr><td colSpan={5}><QueryErrorState message="Không tải được danh sách học sinh" onRetry={() => refetch()} compact /></td></tr>
                 ) : !students.length ? (
-                  <tr><td colSpan={5} style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>{emptyText}</td></tr>
+                  <tr><td colSpan={5} style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#64748B" }}>{emptyText}</td></tr>
                 ) : students.map((s) => (
                   <tr
                     key={s.id}
                     onClick={() => router.push(`/students/${s.id}`)}
-                    style={{ borderTop: "1px solid #F4D8DE", cursor: "pointer", transition: "background 120ms ease" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.background = "#FFF8FA")}
+                    style={{ borderTop: "1px solid #E2E8F0", cursor: "pointer", transition: "background 120ms ease" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.background = "#F8FAFC")}
                     onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                   >
                     <td style={{ padding: "13px 16px" }}>
@@ -227,17 +227,17 @@ export default function StudentsClient() {
                         <div style={{ width: "32px", height: "32px", borderRadius: "9999px", background: getAvatarColor(s.name), display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontSize: "12px", fontWeight: 700, flexShrink: 0 }}>
                           {initial(s.name)}
                         </div>
-                        <span style={{ fontSize: "14px", fontWeight: 500, color: "#2C1820" }}>{s.name}</span>
+                        <span style={{ fontSize: "14px", fontWeight: 500, color: "#0F172A" }}>{s.name}</span>
                       </div>
                     </td>
-                    <td style={{ padding: "13px 16px" }}><SubjectBadge subject={s.subject} /></td>
-                    <td style={{ padding: "13px 16px", fontSize: "13px", color: "#6B4858", fontFamily: "monospace" }}>{s.phone ?? "—"}</td>
-                    <td style={{ padding: "13px 16px", fontSize: "14px", color: "#6B4858" }}>{s.bills?.length ?? 0} hóa đơn</td>
+                    <td style={{ padding: "13px 16px", fontSize: "14px", color: "#475569" }}>{s.class?.name ?? "Chưa xếp lớp"}</td>
+                    <td style={{ padding: "13px 16px", fontSize: "13px", color: "#475569", fontFamily: "monospace" }}>{s.phone ?? "—"}</td>
+                    <td style={{ padding: "13px 16px", fontSize: "14px", color: "#475569" }}>{s.bills?.length ?? 0} hóa đơn</td>
                     <td style={{ padding: "13px 16px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                         <button
                           onClick={(e) => { e.stopPropagation(); router.push(`/students/${s.id}`); }}
-                          style={{ fontSize: "13px", color: "#E8788A", background: "none", border: "none", cursor: "pointer", fontWeight: 500, padding: 0 }}
+                          style={{ fontSize: "13px", color: "#2563EB", background: "none", border: "none", cursor: "pointer", fontWeight: 500, padding: 0 }}
                         >
                           Xem chi tiết →
                         </button>
@@ -250,7 +250,7 @@ export default function StudentsClient() {
                         ) : (
                           <button aria-label="Xoá học sinh" title="Xoá học sinh"
                             onClick={(e) => { e.stopPropagation(); setToDelete(s); }}
-                            style={iconBtn("#E11D48", "#FFF1F2", "#FECDD3")}><Trash2 size={14} /></button>
+                            style={iconBtn("#DC2626", "#FEF2F2", "#FECACA")}><Trash2 size={14} /></button>
                         )}
                       </div>
                     </td>
@@ -276,7 +276,7 @@ export default function StudentsClient() {
             <AlertDialogAction
               onClick={confirmDelete}
               disabled={deleting}
-              style={{ background: "#E11D48", color: "white" }}
+              style={{ background: "#DC2626", color: "white" }}
             >
               Xoá
             </AlertDialogAction>

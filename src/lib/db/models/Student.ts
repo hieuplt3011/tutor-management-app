@@ -19,6 +19,9 @@ export class Student extends Model<
   declare parentPhone: string | null;
   declare color: string | null;
   declare type: "offline" | "online";
+  declare classId: number | null;
+  /** Overrides the class fee when set. */
+  declare feePerLesson: number | string | null;
   declare createdBy: ForeignKey<User["id"]>;
   declare createdAt: CreationOptional<Date>;
   declare updatedAt: CreationOptional<Date>;
@@ -44,6 +47,8 @@ export function initStudent(sequelize: Sequelize) {
       parentPhone: { type: DataTypes.STRING, allowNull: true },
       color: { type: DataTypes.STRING, allowNull: true },
       type: { type: DataTypes.ENUM("offline", "online"), allowNull: false, defaultValue: "offline" },
+      classId: { type: DataTypes.INTEGER, allowNull: true },
+      feePerLesson: { type: DataTypes.DECIMAL(15, 0), allowNull: true },
       createdBy: { type: DataTypes.INTEGER, allowNull: false },
       createdAt: DataTypes.DATE,
       updatedAt: DataTypes.DATE,

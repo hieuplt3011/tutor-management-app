@@ -1,5 +1,5 @@
 function Skeleton({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse rounded-full bg-[#F4D8DE]/75 ${className}`} />;
+  return <div className={`animate-pulse rounded-full bg-[#E2E8F0]/75 ${className}`} />;
 }
 
 function MobileLoading() {
@@ -10,7 +10,7 @@ function MobileLoading() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at top left, rgba(232,120,138,0.16), transparent 34%), radial-gradient(circle at top right, rgba(59,111,212,0.10), transparent 28%), radial-gradient(circle at 50% 78%, rgba(118,214,193,0.10), transparent 28%)",
+            "radial-gradient(circle at top left, rgba(37,99,235,0.16), transparent 34%), radial-gradient(circle at top right, rgba(59,111,212,0.10), transparent 28%), radial-gradient(circle at 50% 78%, rgba(118,214,193,0.10), transparent 28%)",
         }}
       />
 
@@ -26,11 +26,11 @@ function MobileLoading() {
       />
 
       <div className="relative w-full max-w-[420px] pt-1">
-        <div className="rounded-[26px] border border-[#F4D8DE] bg-white/82 shadow-[0_20px_54px_rgba(232,120,138,0.08)] backdrop-blur-xl">
-          <div className="flex items-center gap-3 border-b border-[#F4D8DE] px-4 py-4">
-            <div className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl border border-[#F4D8DE] bg-[#FFF8FA]">
+        <div className="rounded-[26px] border border-[#E2E8F0] bg-white/82 shadow-[0_20px_54px_rgba(37,99,235,0.08)] backdrop-blur-xl">
+          <div className="flex items-center gap-3 border-b border-[#E2E8F0] px-4 py-4">
+            <div className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]">
               <div
-                className="absolute h-5 w-5 rounded-full bg-[#E8788A] shadow-[0_6px_14px_rgba(232,120,138,0.28)]"
+                className="absolute h-5 w-5 rounded-full bg-[#2563EB] shadow-[0_6px_14px_rgba(37,99,235,0.28)]"
                 style={{ animation: "dashboardPulse 1.8s ease-in-out infinite" }}
               />
               <div
@@ -39,21 +39,21 @@ function MobileLoading() {
               />
             </div>
             <div className="flex-1">
-              <Skeleton className="h-4 w-32 bg-[#F0B8C3]/75" />
-              <Skeleton className="mt-2 h-3 w-40 bg-[#F6E6EA]/90" />
+              <Skeleton className="h-4 w-32 bg-[#CBD5E1]/75" />
+              <Skeleton className="mt-2 h-3 w-40 bg-[#F1F5F9]/90" />
             </div>
           </div>
 
           <div className="space-y-4 px-4 py-4">
-            <div className="rounded-[20px] border border-[#F4D8DE] bg-[#FFF8FA]/86 p-4">
+            <div className="rounded-[20px] border border-[#E2E8F0] bg-[#F8FAFC]/86 p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <Skeleton className="h-3.5 w-24 bg-[#F0B8C3]/70" />
-                  <Skeleton className="mt-2 h-3 w-36 bg-[#F6E6EA]/90" />
+                  <Skeleton className="h-3.5 w-24 bg-[#CBD5E1]/70" />
+                  <Skeleton className="mt-2 h-3 w-36 bg-[#F1F5F9]/90" />
                 </div>
-                <div className="relative h-12 w-28 overflow-hidden rounded-full border border-[#F4D8DE] bg-white/75">
+                <div className="relative h-12 w-28 overflow-hidden rounded-full border border-[#E2E8F0] bg-white/75">
                   <div
-                    className="absolute top-1/2 h-7 w-7 -translate-y-1/2 rounded-full bg-[#E8788A]"
+                    className="absolute top-1/2 h-7 w-7 -translate-y-1/2 rounded-full bg-[#2563EB]"
                     style={{ animation: "dashboardChasePink 1.9s ease-in-out infinite" }}
                   />
                   <div
@@ -64,55 +64,55 @@ function MobileLoading() {
               </div>
 
               <div className="mt-4 grid grid-cols-3 gap-2.5">
-                <div className="rounded-2xl border border-[#F4D8DE] bg-white/85 p-3">
-                  <Skeleton className="h-3 w-10 bg-[#F6E6EA]" />
-                  <Skeleton className="mt-2 h-6 w-12 bg-[#F0B8C3]/70" />
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white/85 p-3">
+                  <Skeleton className="h-3 w-10 bg-[#F1F5F9]" />
+                  <Skeleton className="mt-2 h-6 w-12 bg-[#CBD5E1]/70" />
                 </div>
-                <div className="rounded-2xl border border-[#F4D8DE] bg-white/85 p-3">
-                  <Skeleton className="h-3 w-14 bg-[#F6E6EA]" />
-                  <Skeleton className="mt-2 h-6 w-14 bg-[#F0B8C3]/70" />
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white/85 p-3">
+                  <Skeleton className="h-3 w-14 bg-[#F1F5F9]" />
+                  <Skeleton className="mt-2 h-6 w-14 bg-[#CBD5E1]/70" />
                 </div>
-                <div className="rounded-2xl border border-[#F4D8DE] bg-white/85 p-3">
-                  <Skeleton className="h-3 w-12 bg-[#F6E6EA]" />
-                  <Skeleton className="mt-2 h-6 w-14 bg-[#F0B8C3]/70" />
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white/85 p-3">
+                  <Skeleton className="h-3 w-12 bg-[#F1F5F9]" />
+                  <Skeleton className="mt-2 h-6 w-14 bg-[#CBD5E1]/70" />
                 </div>
               </div>
             </div>
 
-            <div className="rounded-[20px] border border-[#F4D8DE] bg-white/84 p-4">
+            <div className="rounded-[20px] border border-[#E2E8F0] bg-white/84 p-4">
               <div className="flex items-center justify-between">
-                <Skeleton className="h-3.5 w-28 bg-[#F0B8C3]/70" />
-                <Skeleton className="h-7 w-20 rounded-full bg-[#F6E6EA]" />
+                <Skeleton className="h-3.5 w-28 bg-[#CBD5E1]/70" />
+                <Skeleton className="h-7 w-20 rounded-full bg-[#F1F5F9]" />
               </div>
 
               <div className="mt-3 space-y-2.5">
                 {[0, 1, 2].map((i) => (
-                  <div key={i} className="flex items-center gap-3 rounded-2xl border border-[#F4D8DE] bg-[#FFF8FA]/90 p-3">
-                    <Skeleton className="h-11 w-11 rounded-full bg-[#F0B8C3]/70" />
+                  <div key={i} className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]/90 p-3">
+                    <Skeleton className="h-11 w-11 rounded-full bg-[#CBD5E1]/70" />
                     <div className="min-w-0 flex-1 space-y-2">
-                      <Skeleton className="h-3 w-32 bg-[#F6E6EA]" />
-                      <Skeleton className="h-2.5 w-24 bg-[#F6E6EA]" />
+                      <Skeleton className="h-3 w-32 bg-[#F1F5F9]" />
+                      <Skeleton className="h-2.5 w-24 bg-[#F1F5F9]" />
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-[20px] border border-[#F4D8DE] bg-[#FFF8FA]/84 p-4">
+            <div className="rounded-[20px] border border-[#E2E8F0] bg-[#F8FAFC]/84 p-4">
               <div className="flex items-center justify-between">
-                <Skeleton className="h-3.5 w-24 bg-[#F0B8C3]/70" />
-                <Skeleton className="h-6 w-16 rounded-full bg-[#F6E6EA]" />
+                <Skeleton className="h-3.5 w-24 bg-[#CBD5E1]/70" />
+                <Skeleton className="h-6 w-16 rounded-full bg-[#F1F5F9]" />
               </div>
 
               <div className="mt-3 space-y-2.5">
                 {[0, 1].map((i) => (
-                  <div key={i} className="flex items-center gap-3 rounded-2xl border border-[#F4D8DE] bg-white/90 p-3">
-                    <Skeleton className="h-10 w-10 rounded-full bg-[#F0B8C3]/70" />
+                  <div key={i} className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-white/90 p-3">
+                    <Skeleton className="h-10 w-10 rounded-full bg-[#CBD5E1]/70" />
                     <div className="min-w-0 flex-1 space-y-2">
-                      <Skeleton className="h-3 w-28 bg-[#F6E6EA]" />
-                      <Skeleton className="h-2.5 w-20 bg-[#F6E6EA]" />
+                      <Skeleton className="h-3 w-28 bg-[#F1F5F9]" />
+                      <Skeleton className="h-2.5 w-20 bg-[#F1F5F9]" />
                     </div>
-                    <Skeleton className="h-3 w-8 bg-[#F6E6EA]" />
+                    <Skeleton className="h-3 w-8 bg-[#F1F5F9]" />
                   </div>
                 ))}
               </div>
@@ -120,8 +120,8 @@ function MobileLoading() {
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-center gap-2 text-[11px] font-medium text-[#A87888]">
-          <span className="h-2 w-2 rounded-full bg-[#E8788A] animate-pulse" />
+        <div className="mt-4 flex items-center justify-center gap-2 text-[11px] font-medium text-[#64748B]">
+          <span className="h-2 w-2 rounded-full bg-[#2563EB] animate-pulse" />
           <span>Đang tải dữ liệu của bạn</span>
         </div>
       </div>
@@ -162,7 +162,7 @@ function DesktopLoading() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at top left, rgba(232,120,138,0.14), transparent 34%), radial-gradient(circle at top right, rgba(59,111,212,0.12), transparent 28%), radial-gradient(circle at bottom center, rgba(118,214,193,0.12), transparent 30%)",
+            "radial-gradient(circle at top left, rgba(37,99,235,0.14), transparent 34%), radial-gradient(circle at top right, rgba(59,111,212,0.12), transparent 28%), radial-gradient(circle at bottom center, rgba(118,214,193,0.12), transparent 30%)",
         }}
       />
 
@@ -178,23 +178,23 @@ function DesktopLoading() {
       />
 
       <div className="relative w-full max-w-5xl">
-        <div className="overflow-hidden rounded-[28px] border border-[#F4D8DE] bg-white/78 shadow-[0_20px_60px_rgba(232,120,138,0.10)] backdrop-blur-xl">
-          <div className="border-b border-[#F4D8DE] px-5 py-5 md:px-8">
-            <Skeleton className="h-6 w-36 bg-[#F0B8C3]/75" />
-            <Skeleton className="mt-3 h-3 w-56 bg-[#F6E6EA]/90" />
+        <div className="overflow-hidden rounded-[28px] border border-[#E2E8F0] bg-white/78 shadow-[0_20px_60px_rgba(37,99,235,0.10)] backdrop-blur-xl">
+          <div className="border-b border-[#E2E8F0] px-5 py-5 md:px-8">
+            <Skeleton className="h-6 w-36 bg-[#CBD5E1]/75" />
+            <Skeleton className="mt-3 h-3 w-56 bg-[#F1F5F9]/90" />
           </div>
 
           <div className="space-y-6 px-5 py-6 md:px-8 md:py-8">
             <div className="grid gap-5 lg:grid-cols-[1.3fr_0.9fr]">
-              <div className="rounded-[24px] border border-[#F4D8DE] bg-[#FFF8FA]/85 p-5">
+              <div className="rounded-[24px] border border-[#E2E8F0] bg-[#F8FAFC]/85 p-5">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <Skeleton className="h-4 w-28 bg-[#F0B8C3]/70" />
-                    <Skeleton className="mt-2 h-3 w-44 bg-[#F6E6EA]/90" />
+                    <Skeleton className="h-4 w-28 bg-[#CBD5E1]/70" />
+                    <Skeleton className="mt-2 h-3 w-44 bg-[#F1F5F9]/90" />
                   </div>
-                  <div className="relative h-16 w-40 overflow-hidden rounded-full border border-[#F4D8DE] bg-white/70">
+                  <div className="relative h-16 w-40 overflow-hidden rounded-full border border-[#E2E8F0] bg-white/70">
                     <div
-                      className="absolute top-1/2 h-9 w-9 -translate-y-1/2 rounded-full bg-[#E8788A] shadow-[0_8px_20px_rgba(232,120,138,0.30)]"
+                      className="absolute top-1/2 h-9 w-9 -translate-y-1/2 rounded-full bg-[#2563EB] shadow-[0_8px_20px_rgba(37,99,235,0.30)]"
                       style={{ animation: "dashboardChasePink 1.9s ease-in-out infinite" }}
                     />
                     <div
@@ -215,98 +215,98 @@ function DesktopLoading() {
                 </div>
 
                 <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-2xl border border-[#F4D8DE] bg-white/80 p-4">
-                    <Skeleton className="h-3 w-20 bg-[#F6E6EA]" />
-                    <Skeleton className="mt-3 h-8 w-16 rounded-2xl bg-[#F0B8C3]/75" />
-                    <Skeleton className="mt-3 h-2 w-full bg-[#F6E6EA]" />
+                  <div className="rounded-2xl border border-[#E2E8F0] bg-white/80 p-4">
+                    <Skeleton className="h-3 w-20 bg-[#F1F5F9]" />
+                    <Skeleton className="mt-3 h-8 w-16 rounded-2xl bg-[#CBD5E1]/75" />
+                    <Skeleton className="mt-3 h-2 w-full bg-[#F1F5F9]" />
                   </div>
-                  <div className="rounded-2xl border border-[#F4D8DE] bg-white/80 p-4">
-                    <Skeleton className="h-3 w-24 bg-[#F6E6EA]" />
-                    <Skeleton className="mt-3 h-8 w-20 rounded-2xl bg-[#F0B8C3]/75" />
-                    <Skeleton className="mt-3 h-2 w-full bg-[#F6E6EA]" />
+                  <div className="rounded-2xl border border-[#E2E8F0] bg-white/80 p-4">
+                    <Skeleton className="h-3 w-24 bg-[#F1F5F9]" />
+                    <Skeleton className="mt-3 h-8 w-20 rounded-2xl bg-[#CBD5E1]/75" />
+                    <Skeleton className="mt-3 h-2 w-full bg-[#F1F5F9]" />
                   </div>
-                  <div className="rounded-2xl border border-[#F4D8DE] bg-white/80 p-4">
-                    <Skeleton className="h-3 w-24 bg-[#F6E6EA]" />
-                    <Skeleton className="mt-3 h-8 w-20 rounded-2xl bg-[#F0B8C3]/75" />
-                    <Skeleton className="mt-3 h-2 w-full bg-[#F6E6EA]" />
+                  <div className="rounded-2xl border border-[#E2E8F0] bg-white/80 p-4">
+                    <Skeleton className="h-3 w-24 bg-[#F1F5F9]" />
+                    <Skeleton className="mt-3 h-8 w-20 rounded-2xl bg-[#CBD5E1]/75" />
+                    <Skeleton className="mt-3 h-2 w-full bg-[#F1F5F9]" />
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-[24px] border border-[#F4D8DE] bg-white/80 p-5">
-                <Skeleton className="h-4 w-32 bg-[#F0B8C3]/70" />
+              <div className="rounded-[24px] border border-[#E2E8F0] bg-white/80 p-5">
+                <Skeleton className="h-4 w-32 bg-[#CBD5E1]/70" />
                 <div className="mt-4 space-y-3">
-                  <div className="flex items-center gap-3 rounded-2xl border border-[#F4D8DE] bg-[#FFF8FA]/90 p-3">
-                    <Skeleton className="h-11 w-11 rounded-full bg-[#F0B8C3]/70" />
+                  <div className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]/90 p-3">
+                    <Skeleton className="h-11 w-11 rounded-full bg-[#CBD5E1]/70" />
                     <div className="flex-1 space-y-2">
-                      <Skeleton className="h-3 w-32 bg-[#F6E6EA]" />
-                      <Skeleton className="h-2 w-24 bg-[#F6E6EA]" />
+                      <Skeleton className="h-3 w-32 bg-[#F1F5F9]" />
+                      <Skeleton className="h-2 w-24 bg-[#F1F5F9]" />
                     </div>
-                    <Skeleton className="h-3 w-10 bg-[#F6E6EA]" />
+                    <Skeleton className="h-3 w-10 bg-[#F1F5F9]" />
                   </div>
-                  <div className="flex items-center gap-3 rounded-2xl border border-[#F4D8DE] bg-[#FFF8FA]/90 p-3">
-                    <Skeleton className="h-11 w-11 rounded-full bg-[#F0B8C3]/70" />
+                  <div className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]/90 p-3">
+                    <Skeleton className="h-11 w-11 rounded-full bg-[#CBD5E1]/70" />
                     <div className="flex-1 space-y-2">
-                      <Skeleton className="h-3 w-28 bg-[#F6E6EA]" />
-                      <Skeleton className="h-2 w-20 bg-[#F6E6EA]" />
+                      <Skeleton className="h-3 w-28 bg-[#F1F5F9]" />
+                      <Skeleton className="h-2 w-20 bg-[#F1F5F9]" />
                     </div>
-                    <Skeleton className="h-3 w-10 bg-[#F6E6EA]" />
+                    <Skeleton className="h-3 w-10 bg-[#F1F5F9]" />
                   </div>
-                  <div className="flex items-center gap-3 rounded-2xl border border-[#F4D8DE] bg-[#FFF8FA]/90 p-3">
-                    <Skeleton className="h-11 w-11 rounded-full bg-[#F0B8C3]/70" />
+                  <div className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]/90 p-3">
+                    <Skeleton className="h-11 w-11 rounded-full bg-[#CBD5E1]/70" />
                     <div className="flex-1 space-y-2">
-                      <Skeleton className="h-3 w-36 bg-[#F6E6EA]" />
-                      <Skeleton className="h-2 w-28 bg-[#F6E6EA]" />
+                      <Skeleton className="h-3 w-36 bg-[#F1F5F9]" />
+                      <Skeleton className="h-2 w-28 bg-[#F1F5F9]" />
                     </div>
-                    <Skeleton className="h-3 w-10 bg-[#F6E6EA]" />
+                    <Skeleton className="h-3 w-10 bg-[#F1F5F9]" />
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
-              <div className="rounded-[24px] border border-[#F4D8DE] bg-white/80 p-5">
+              <div className="rounded-[24px] border border-[#E2E8F0] bg-white/80 p-5">
                 <div className="flex items-center justify-between">
-                  <Skeleton className="h-4 w-40 bg-[#F0B8C3]/70" />
-                  <Skeleton className="h-8 w-28 rounded-full bg-[#F6E6EA]" />
+                  <Skeleton className="h-4 w-40 bg-[#CBD5E1]/70" />
+                  <Skeleton className="h-8 w-28 rounded-full bg-[#F1F5F9]" />
                 </div>
                 <div className="mt-5 space-y-3">
-                  <div className="flex items-center gap-3 rounded-2xl border border-[#F4D8DE] bg-[#FFF8FA]/90 p-3">
-                    <Skeleton className="h-3 w-14 bg-[#F6E6EA]" />
-                    <Skeleton className="h-3 flex-1 bg-[#F6E6EA]" />
-                    <Skeleton className="h-3 w-16 bg-[#F6E6EA]" />
+                  <div className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]/90 p-3">
+                    <Skeleton className="h-3 w-14 bg-[#F1F5F9]" />
+                    <Skeleton className="h-3 flex-1 bg-[#F1F5F9]" />
+                    <Skeleton className="h-3 w-16 bg-[#F1F5F9]" />
                   </div>
-                  <div className="flex items-center gap-3 rounded-2xl border border-[#F4D8DE] bg-[#FFF8FA]/90 p-3">
-                    <Skeleton className="h-3 w-14 bg-[#F6E6EA]" />
-                    <Skeleton className="h-3 flex-1 bg-[#F6E6EA]" />
-                    <Skeleton className="h-3 w-20 bg-[#F6E6EA]" />
+                  <div className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]/90 p-3">
+                    <Skeleton className="h-3 w-14 bg-[#F1F5F9]" />
+                    <Skeleton className="h-3 flex-1 bg-[#F1F5F9]" />
+                    <Skeleton className="h-3 w-20 bg-[#F1F5F9]" />
                   </div>
-                  <div className="flex items-center gap-3 rounded-2xl border border-[#F4D8DE] bg-[#FFF8FA]/90 p-3">
-                    <Skeleton className="h-3 w-16 bg-[#F6E6EA]" />
-                    <Skeleton className="h-3 flex-1 bg-[#F6E6EA]" />
-                    <Skeleton className="h-3 w-14 bg-[#F6E6EA]" />
+                  <div className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]/90 p-3">
+                    <Skeleton className="h-3 w-16 bg-[#F1F5F9]" />
+                    <Skeleton className="h-3 flex-1 bg-[#F1F5F9]" />
+                    <Skeleton className="h-3 w-14 bg-[#F1F5F9]" />
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-[24px] border border-[#F4D8DE] bg-[#FFF8FA]/85 p-5">
-                <Skeleton className="h-4 w-36 bg-[#F0B8C3]/70" />
+              <div className="rounded-[24px] border border-[#E2E8F0] bg-[#F8FAFC]/85 p-5">
+                <Skeleton className="h-4 w-36 bg-[#CBD5E1]/70" />
                 <div className="mt-5 grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl border border-[#F4D8DE] bg-white/85 p-4">
-                    <Skeleton className="h-3 w-16 bg-[#F6E6EA]" />
-                    <Skeleton className="mt-3 h-10 w-20 rounded-2xl bg-[#F0B8C3]/70" />
+                  <div className="rounded-2xl border border-[#E2E8F0] bg-white/85 p-4">
+                    <Skeleton className="h-3 w-16 bg-[#F1F5F9]" />
+                    <Skeleton className="mt-3 h-10 w-20 rounded-2xl bg-[#CBD5E1]/70" />
                   </div>
-                  <div className="rounded-2xl border border-[#F4D8DE] bg-white/85 p-4">
-                    <Skeleton className="h-3 w-16 bg-[#F6E6EA]" />
-                    <Skeleton className="mt-3 h-10 w-20 rounded-2xl bg-[#F0B8C3]/70" />
+                  <div className="rounded-2xl border border-[#E2E8F0] bg-white/85 p-4">
+                    <Skeleton className="h-3 w-16 bg-[#F1F5F9]" />
+                    <Skeleton className="mt-3 h-10 w-20 rounded-2xl bg-[#CBD5E1]/70" />
                   </div>
-                  <div className="rounded-2xl border border-[#F4D8DE] bg-white/85 p-4">
-                    <Skeleton className="h-3 w-20 bg-[#F6E6EA]" />
-                    <Skeleton className="mt-3 h-10 w-24 rounded-2xl bg-[#F0B8C3]/70" />
+                  <div className="rounded-2xl border border-[#E2E8F0] bg-white/85 p-4">
+                    <Skeleton className="h-3 w-20 bg-[#F1F5F9]" />
+                    <Skeleton className="mt-3 h-10 w-24 rounded-2xl bg-[#CBD5E1]/70" />
                   </div>
-                  <div className="rounded-2xl border border-[#F4D8DE] bg-white/85 p-4">
-                    <Skeleton className="h-3 w-14 bg-[#F6E6EA]" />
-                    <Skeleton className="mt-3 h-10 w-16 rounded-2xl bg-[#F0B8C3]/70" />
+                  <div className="rounded-2xl border border-[#E2E8F0] bg-white/85 p-4">
+                    <Skeleton className="h-3 w-14 bg-[#F1F5F9]" />
+                    <Skeleton className="mt-3 h-10 w-16 rounded-2xl bg-[#CBD5E1]/70" />
                   </div>
                 </div>
               </div>

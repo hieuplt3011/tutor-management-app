@@ -27,8 +27,8 @@ export function QueryErrorState({
       }}
     >
       <div style={{ fontSize: compact ? 26 : 34 }}>😿</div>
-      <div style={{ fontSize: 14, fontWeight: 500, color: "#2C1820" }}>{message}</div>
-      <div style={{ fontSize: 12.5, color: "#A87888", maxWidth: 320 }}>
+      <div style={{ fontSize: 14, fontWeight: 500, color: "#0F172A" }}>{message}</div>
+      <div style={{ fontSize: 12.5, color: "#64748B", maxWidth: 320 }}>
         Kiểm tra kết nối mạng rồi thử lại nhé.
       </div>
       {onRetry && (
@@ -36,9 +36,9 @@ export function QueryErrorState({
           onClick={onRetry}
           style={{
             marginTop: 4,
-            background: "#FFF8FA",
-            color: "#E8788A",
-            border: "1px solid #F4D8DE",
+            background: "#F8FAFC",
+            color: "#2563EB",
+            border: "1px solid #E2E8F0",
             borderRadius: 10,
             padding: "8px 20px",
             fontSize: 13,

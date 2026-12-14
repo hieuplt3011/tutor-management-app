@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireUser, parseBody } from "@/lib/auth-helpers";
-import { Bill, Student, StudentSchedule } from "@/lib/db/index";
+import { requireUser, parseBody, jsonError, findOwnedClass } from "@/lib/auth-helpers";
+import { Bill, ClassGroup, Student, StudentSchedule } from "@/lib/db/index";
 import { studentSchema } from "@/lib/validations";
 import { Op, type WhereOptions } from "sequelize";
 
@@ -33,6 +33,7 @@ export async function GET(req: NextRequest) {
     include: [
       { model: StudentSchedule, as: "schedules" },
       { model: Bill, as: "bills", attributes: ["id"], where: { deletedAt: null }, required: false },
+      { model: ClassGroup, as: "class", attributes: ["id", "name", "color"], required: false },
     ],
     order: onlyDeleted ? [["deletedAt", "DESC"]] : [["name", "ASC"]],
   });
@@ -45,6 +46,10 @@ export async function POST(req: NextRequest) {
 
   const { value, response: badBody } = await parseBody(req, studentSchema);
   if (badBody) return badBody;
+
+  if (value.classId && !(await findOwnedClass(user.id, value.classId))) {
+    return jsonError(400, "Lớp không tồn tại");
+  }
 
   const student = await Student.create({ ...value, createdBy: user.id });
   return NextResponse.json(student, { status: 201 });

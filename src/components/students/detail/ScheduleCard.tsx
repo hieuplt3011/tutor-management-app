@@ -35,7 +35,7 @@ export function ScheduleCard({
       style={{
         background: "white",
         borderRadius: 16,
-        border: "1px solid #F4D8DE",
+        border: "1px solid #E2E8F0",
         padding: 24,
         marginBottom: 20,
       }}
@@ -44,7 +44,7 @@ export function ScheduleCard({
         style={{
           fontWeight: 700,
           fontSize: 16,
-          color: "#2C1820",
+          color: "#0F172A",
           margin: "0 0 20px",
         }}
       >
@@ -65,10 +65,10 @@ export function ScheduleCard({
               <div
                 key={dow}
                 style={{
-                  background: "#FFF8FA",
+                  background: "#F8FAFC",
                   borderRadius: 10,
                   padding: "10px 14px",
-                  border: "1px solid #F4D8DE",
+                  border: "1px solid #E2E8F0",
                 }}
               >
                 <div
@@ -80,7 +80,7 @@ export function ScheduleCard({
                   }}
                 >
                   <div
-                    style={{ fontWeight: 600, fontSize: 13, color: "#2C1820" }}
+                    style={{ fontWeight: 600, fontSize: 13, color: "#0F172A" }}
                   >
                     {dayName}
                   </div>
@@ -101,12 +101,12 @@ export function ScheduleCard({
                         }
                         style={{
                           background: "none",
-                          border: "1px dashed #F4D8DE",
+                          border: "1px dashed #E2E8F0",
                           borderRadius: 6,
                           width: 26,
                           height: 26,
                           cursor: "pointer",
-                          color: "#C4A0A8",
+                          color: "#94A3B8",
                           fontSize: 16,
                           display: "flex",
                           alignItems: "center",
@@ -122,8 +122,8 @@ export function ScheduleCard({
                         width: 320,
                         padding: 20,
                         borderRadius: 20,
-                        border: "1px solid #F4D8DE",
-                        boxShadow: "0 8px 32px rgba(232,120,138,0.15)",
+                        border: "1px solid #E2E8F0",
+                        boxShadow: "0 8px 32px rgba(37,99,235,0.15)",
                         background: "white",
                       }}
                     >
@@ -131,7 +131,7 @@ export function ScheduleCard({
                         style={{
                           fontWeight: 700,
                           fontSize: 14,
-                          color: "#2C1820",
+                          color: "#0F172A",
                           margin: "0 0 16px",
                         }}
                       >
@@ -166,7 +166,7 @@ export function ScheduleCard({
                             <span
                               style={{
                                 fontSize: 20,
-                                color: "#D4A0B0",
+                                color: "#94A3B8",
                                 marginTop: 16,
                               }}
                             >
@@ -197,7 +197,7 @@ export function ScheduleCard({
                               borderRadius: 10,
                               cursor: "pointer",
                               background:
-                                "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                                "#2563EB",
                               color: "white",
                               fontWeight: 600,
                               fontSize: 13,
@@ -224,12 +224,12 @@ export function ScheduleCard({
                     <div
                       style={{
                         background: "#FFF0F2",
-                        border: "1px solid #F4D8DE",
+                        border: "1px solid #E2E8F0",
                         borderRadius: 20,
                         padding: "5px 14px",
                         fontSize: 13,
                         fontWeight: 700,
-                        color: "#E8788A",
+                        color: "#2563EB",
                         letterSpacing: "0.02em",
                       }}
                     >
@@ -276,8 +276,8 @@ export function ScheduleCard({
                           width: 320,
                           padding: 20,
                           borderRadius: 20,
-                          border: "1px solid #F4D8DE",
-                          boxShadow: "0 8px 32px rgba(232,120,138,0.15)",
+                          border: "1px solid #E2E8F0",
+                          boxShadow: "0 8px 32px rgba(37,99,235,0.15)",
                           background: "white",
                         }}
                       >
@@ -285,7 +285,7 @@ export function ScheduleCard({
                           style={{
                             fontWeight: 700,
                             fontSize: 14,
-                            color: "#2C1820",
+                            color: "#0F172A",
                             margin: "0 0 16px",
                           }}
                         >
@@ -314,7 +314,7 @@ export function ScheduleCard({
                               <span
                                 style={{
                                   fontSize: 20,
-                                  color: "#D4A0B0",
+                                  color: "#94A3B8",
                                   marginTop: 16,
                                 }}
                               >
@@ -345,7 +345,7 @@ export function ScheduleCard({
                                 borderRadius: 10,
                                 cursor: "pointer",
                                 background:
-                                  "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                                  "#2563EB",
                                 color: "white",
                                 fontWeight: 600,
                                 fontSize: 13,
@@ -403,7 +403,7 @@ export function ScheduleCard({
               <div
                 key={dow}
                 style={{
-                  border: "1px dashed #F4D8DE",
+                  border: "1px dashed #E2E8F0",
                   borderRadius: 12,
                   padding: 10,
                   minHeight: 140,
@@ -417,7 +417,7 @@ export function ScheduleCard({
                     textAlign: "center",
                     fontSize: 12,
                     fontWeight: 600,
-                    color: "#A87888",
+                    color: "#64748B",
                     marginBottom: 4,
                   }}
                 >
@@ -500,8 +500,8 @@ export function ScheduleCard({
                             width: 320,
                             padding: 20,
                             borderRadius: 20,
-                            border: "1px solid #F4D8DE",
-                            boxShadow: "0 8px 32px rgba(232,120,138,0.15)",
+                            border: "1px solid #E2E8F0",
+                            boxShadow: "0 8px 32px rgba(37,99,235,0.15)",
                             background: "white",
                           }}
                         >
@@ -509,7 +509,7 @@ export function ScheduleCard({
                             style={{
                               fontWeight: 700,
                               fontSize: 14,
-                              color: "#2C1820",
+                              color: "#0F172A",
                               margin: "0 0 16px",
                             }}
                           >
@@ -538,7 +538,7 @@ export function ScheduleCard({
                                 <span
                                   style={{
                                     fontSize: 20,
-                                    color: "#D4A0B0",
+                                    color: "#94A3B8",
                                     marginTop: 16,
                                   }}
                                 >
@@ -569,7 +569,7 @@ export function ScheduleCard({
                                   borderRadius: 10,
                                   cursor: "pointer",
                                   background:
-                                    "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                                    "#2563EB",
                                   color: "white",
                                   fontWeight: 600,
                                   fontSize: 13,
@@ -624,10 +624,10 @@ export function ScheduleCard({
                         width: "100%",
                         height: 32,
                         background: "none",
-                        border: "1px dashed #F4D8DE",
+                        border: "1px dashed #E2E8F0",
                         borderRadius: 8,
                         cursor: "pointer",
-                        color: "#C4A0A8",
+                        color: "#94A3B8",
                         fontSize: 18,
                         display: "flex",
                         alignItems: "center",
@@ -642,8 +642,8 @@ export function ScheduleCard({
                       width: 320,
                       padding: 20,
                       borderRadius: 20,
-                      border: "1px solid #F4D8DE",
-                      boxShadow: "0 8px 32px rgba(232,120,138,0.15)",
+                      border: "1px solid #E2E8F0",
+                      boxShadow: "0 8px 32px rgba(37,99,235,0.15)",
                       background: "white",
                     }}
                   >
@@ -651,7 +651,7 @@ export function ScheduleCard({
                       style={{
                         fontWeight: 700,
                         fontSize: 14,
-                        color: "#2C1820",
+                        color: "#0F172A",
                         margin: "0 0 16px",
                       }}
                     >
@@ -686,7 +686,7 @@ export function ScheduleCard({
                           <span
                             style={{
                               fontSize: 20,
-                              color: "#D4A0B0",
+                              color: "#94A3B8",
                               marginTop: 16,
                             }}
                           >
@@ -717,7 +717,7 @@ export function ScheduleCard({
                             borderRadius: 10,
                             cursor: "pointer",
                             background:
-                              "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                              "#2563EB",
                             color: "white",
                             fontWeight: 600,
                             fontSize: 13,

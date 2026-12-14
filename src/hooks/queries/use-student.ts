@@ -31,6 +31,9 @@ export interface StudentDetail {
   color: string | null
   type: 'offline' | 'online'
   deletedAt?: string | null
+  classId: number | null
+  feePerLesson: string | number | null
+  class?: { id: number; name: string; color: string | null; feePerLesson: string | number } | null
   schedules: Schedule[]
   bills: BillSummary[]
 }

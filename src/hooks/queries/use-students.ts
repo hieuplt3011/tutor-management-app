@@ -9,6 +9,8 @@ export interface Student {
   phone: string | null
   deletedAt?: string | null
   bills?: Array<{ id: number }>
+  classId?: number | null
+  class?: { id: number; name: string; color: string | null } | null
 }
 
 export interface StudentForm {
@@ -20,6 +22,8 @@ export interface StudentForm {
   notes: string
   color: string | null
   type: 'offline' | 'online'
+  classId: number | null
+  feePerLesson: number | null
 }
 
 export interface CreateStudentInput {
@@ -32,6 +36,15 @@ export interface CreateStudentInput {
   notes: string
   parentName: string
   parentPhone: string
+  classId?: number | null
+  feePerLesson?: number | null
+}
+
+/** Screens built on class rosters and fees also list students. */
+function invalidateClassViews(qc: ReturnType<typeof useQueryClient>) {
+  for (const key of ['dashboard', 'attendance', 'classes', 'slips', 'progress']) {
+    qc.invalidateQueries({ queryKey: [key], exact: false })
+  }
 }
 
 export function useStudents(q = '', deleted = false) {
@@ -55,6 +68,7 @@ export function useCreateStudent() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: keys.students.all() })
       qc.invalidateQueries({ queryKey: ['calendar'], exact: false })
+      invalidateClassViews(qc)
     },
   })
 }
@@ -67,6 +81,7 @@ export function useUpdateStudent(id: number) {
       qc.invalidateQueries({ queryKey: keys.students.detail(id) })
       qc.invalidateQueries({ queryKey: keys.students.all() })
       qc.invalidateQueries({ queryKey: ['calendar'], exact: false })
+      invalidateClassViews(qc)
     },
   })
 }
@@ -78,6 +93,7 @@ export function useDeleteStudent(id: number) {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: keys.students.all() })
       qc.invalidateQueries({ queryKey: ['calendar'], exact: false })
+      invalidateClassViews(qc)
       qc.invalidateQueries({ queryKey: ['report'], exact: false })
     },
   })
@@ -87,6 +103,7 @@ function invalidateAfterStudentChange(qc: ReturnType<typeof useQueryClient>) {
   qc.invalidateQueries({ queryKey: keys.students.all() })
   qc.invalidateQueries({ queryKey: ['calendar'], exact: false })
   qc.invalidateQueries({ queryKey: ['report'], exact: false })
+  invalidateClassViews(qc)
 }
 
 /** Soft-delete from the list, where the id is only known at call time. */

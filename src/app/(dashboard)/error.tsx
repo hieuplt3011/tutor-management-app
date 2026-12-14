@@ -16,16 +16,16 @@ export default function DashboardError({
   return (
     <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
       <div style={{ fontSize: 40 }}>😿</div>
-      <h2 style={{ fontSize: 18, fontWeight: 600, color: "#2C1820", margin: 0 }}>
+      <h2 style={{ fontSize: 18, fontWeight: 600, color: "#0F172A", margin: 0 }}>
         Có lỗi xảy ra
       </h2>
-      <p style={{ fontSize: 14, color: "#A87888", margin: 0, maxWidth: 380 }}>
+      <p style={{ fontSize: 14, color: "#64748B", margin: 0, maxWidth: 380 }}>
         Không tải được nội dung trang này. Bạn thử lại xem sao nhé.
       </p>
       <button
         onClick={reset}
         style={{
-          background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+          background: "#2563EB",
           color: "white",
           border: "none",
           borderRadius: 10,
