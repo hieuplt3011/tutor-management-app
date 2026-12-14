@@ -10,7 +10,8 @@ async function main() {
 
   const umzug = new Umzug({
     migrations: {
-      glob: path.join(__dirname, "../src/migrations/*.ts"),
+      // The glob library only understands forward slashes; path.join gives backslashes on Windows.
+      glob: path.join(__dirname, "../src/migrations/*.ts").replace(/\\/g, "/"),
       resolve: ({ name, path: migPath, context }) => {
         const migration = require(migPath!);
         return {
