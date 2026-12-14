@@ -16,6 +16,13 @@ export class User extends Model<
   declare notificationEmail: string | null;
   declare pushEnabled: CreationOptional<boolean>;
   declare emailEnabled: CreationOptional<boolean>;
+  declare bankBin: string | null;
+  declare bankAccount: string | null;
+  declare bankHolder: string | null;
+  declare defaultFee: CreationOptional<number | string>;
+  declare chargeUnexcused: CreationOptional<boolean>;
+  /** Name printed at the top of fee slips, e.g. "Trung Hiếu". Falls back to `name`. */
+  declare slipTitle: string | null;
   declare createdAt: CreationOptional<Date>;
   declare updatedAt: CreationOptional<Date>;
 }
@@ -32,6 +39,12 @@ export function initUser(sequelize: Sequelize) {
       notificationEmail: { type: DataTypes.STRING, allowNull: true },
       pushEnabled: { type: DataTypes.BOOLEAN, defaultValue: false },
       emailEnabled: { type: DataTypes.BOOLEAN, defaultValue: false },
+      bankBin: { type: DataTypes.STRING(10), allowNull: true },
+      bankAccount: { type: DataTypes.STRING(40), allowNull: true },
+      bankHolder: { type: DataTypes.STRING, allowNull: true },
+      defaultFee: { type: DataTypes.DECIMAL(15, 0), allowNull: false, defaultValue: 0 },
+      chargeUnexcused: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+      slipTitle: { type: DataTypes.STRING, allowNull: true },
       createdAt: DataTypes.DATE,
       updatedAt: DataTypes.DATE,
     },

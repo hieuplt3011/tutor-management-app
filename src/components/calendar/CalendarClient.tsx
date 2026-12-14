@@ -61,9 +61,9 @@ const SUBJECT_LABEL: Record<string, string> = {
 };
 const SUBJECT_STYLE: Record<string, React.CSSProperties> = {
   english: {
-    background: "#FFF0F3",
-    color: "#E8788A",
-    border: "1px solid #F4D8DE",
+    background: "#EFF6FF",
+    color: "#2563EB",
+    border: "1px solid #E2E8F0",
   },
   chinese: {
     background: "#EFF6FF",
@@ -83,7 +83,7 @@ function CalendarLoadingView({ isMobile }: { isMobile: boolean }) {
     padding: isMobile ? "0 16px" : "0 32px",
     display: "flex",
     alignItems: "center",
-    borderBottom: "1px solid #F4D8DE",
+    borderBottom: "1px solid #E2E8F0",
     background: "rgba(255,255,255,0.92)",
     backdropFilter: "blur(12px)",
     flexShrink: 0,
@@ -94,12 +94,12 @@ function CalendarLoadingView({ isMobile }: { isMobile: boolean }) {
       <div style={headerStyle}>
         <div style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <div style={{ flex: 1 }}>
-            <div className="animate-pulse" style={{ height: 28, width: 120, borderRadius: 9999, background: "#F4D8DE" }} />
+            <div className="animate-pulse" style={{ height: 28, width: 120, borderRadius: 9999, background: "#E2E8F0" }} />
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div className="animate-pulse" style={{ width: 32, height: 32, borderRadius: 8, background: "#F4D8DE" }} />
-            <div className="animate-pulse" style={{ width: isMobile ? 120 : 160, height: 18, borderRadius: 9999, background: "#F4D8DE" }} />
-            <div className="animate-pulse" style={{ width: 32, height: 32, borderRadius: 8, background: "#F4D8DE" }} />
+            <div className="animate-pulse" style={{ width: 32, height: 32, borderRadius: 8, background: "#E2E8F0" }} />
+            <div className="animate-pulse" style={{ width: isMobile ? 120 : 160, height: 18, borderRadius: 9999, background: "#E2E8F0" }} />
+            <div className="animate-pulse" style={{ width: 32, height: 32, borderRadius: 8, background: "#E2E8F0" }} />
           </div>
         </div>
       </div>
@@ -115,8 +115,8 @@ function CalendarLoadingView({ isMobile }: { isMobile: boolean }) {
                   flex: 1,
                   height: 88,
                   borderRadius: 12,
-                  background: "rgba(244,216,222,0.55)",
-                  border: "1px solid rgba(244,216,222,0.9)",
+                  background: "rgba(226,232,240,0.55)",
+                  border: "1px solid rgba(226,232,240,0.9)",
                 }}
               />
             ))}
@@ -131,7 +131,7 @@ function CalendarLoadingView({ isMobile }: { isMobile: boolean }) {
                   height: i === 0 ? 104 : 86,
                   borderRadius: 14,
                   background: "rgba(255,255,255,0.82)",
-                  border: "1px solid rgba(244,216,222,0.95)",
+                  border: "1px solid rgba(226,232,240,0.95)",
                 }}
               />
             ))}
@@ -145,21 +145,21 @@ function CalendarLoadingView({ isMobile }: { isMobile: boolean }) {
               height: "100%",
               minHeight: 620,
               borderRadius: 12,
-              border: "1px solid #F4D8DE",
+              border: "1px solid #E2E8F0",
               background:
-                "linear-gradient(180deg, rgba(255,248,250,0.92), rgba(255,255,255,0.94))",
+                "linear-gradient(180deg, rgba(248,250,252,0.92), rgba(255,255,255,0.94))",
               overflow: "hidden",
             }}
           >
-            <div style={{ display: "flex", borderBottom: "1px solid #F4D8DE", background: "#FFF8FA" }}>
-              <div style={{ width: 56, flexShrink: 0, borderRight: "1px solid #F4D8DE" }} />
+            <div style={{ display: "flex", borderBottom: "1px solid #E2E8F0", background: "#F8FAFC" }}>
+              <div style={{ width: 56, flexShrink: 0, borderRight: "1px solid #E2E8F0" }} />
               {Array.from({ length: 7 }, (_, i) => (
                 <div
                   key={i}
                   style={{
                     flex: 1,
                     minHeight: 94,
-                    borderRight: i === 6 ? "none" : "1px solid #F4D8DE",
+                    borderRight: i === 6 ? "none" : "1px solid #E2E8F0",
                   }}
                 />
               ))}
@@ -170,7 +170,7 @@ function CalendarLoadingView({ isMobile }: { isMobile: boolean }) {
                 style={{
                   width: 56,
                   flexShrink: 0,
-                  borderRight: "1px solid #F4D8DE",
+                  borderRight: "1px solid #E2E8F0",
                   minHeight: 660,
                 }}
               >
@@ -195,7 +195,7 @@ function CalendarLoadingView({ isMobile }: { isMobile: boolean }) {
                   flex: 1,
                   minHeight: 660,
                   backgroundImage:
-                    "repeating-linear-gradient(to bottom, rgba(244,216,222,0.95) 0px, rgba(244,216,222,0.95) 1px, transparent 1px, transparent 40px)",
+                    "repeating-linear-gradient(to bottom, rgba(226,232,240,0.95) 0px, rgba(226,232,240,0.95) 1px, transparent 1px, transparent 40px)",
                 }}
               />
             </div>
@@ -297,8 +297,8 @@ export default function CalendarClient() {
   const navBtnStyle: React.CSSProperties = {
     width: "32px",
     height: "32px",
-    background: "#FFF8FA",
-    border: "1px solid #F4D8DE",
+    background: "#F8FAFC",
+    border: "1px solid #E2E8F0",
     borderRadius: "8px",
     display: "flex",
     alignItems: "center",
@@ -333,7 +333,7 @@ export default function CalendarClient() {
 
   const fieldLabel: React.CSSProperties = {
     fontSize: 11,
-    color: "#C4A0A8",
+    color: "#94A3B8",
     fontWeight: 600,
     marginBottom: 6,
     textTransform: "uppercase",
@@ -343,13 +343,13 @@ export default function CalendarClient() {
   const timePickerTriggerStyle: React.CSSProperties = {
     width: "100%",
     height: 40,
-    background: "#FFF8FA",
-    border: "1px solid #ECC8D0",
+    background: "#F8FAFC",
+    border: "1px solid #E2E8F0",
     borderRadius: 10,
     cursor: "pointer",
     fontSize: 14,
     fontWeight: 600,
-    color: "#2C1820",
+    color: "#0F172A",
     fontFamily: "monospace",
     display: "flex",
     alignItems: "center",
@@ -389,7 +389,7 @@ export default function CalendarClient() {
               justifyContent: "center",
               fontSize: 18,
               fontWeight: 700,
-              color: "rgba(44,24,32,0.75)",
+              color: "rgba(15,23,42,0.75)",
               flexShrink: 0,
               boxShadow: `0 4px 12px ${color.shadow}`,
             }}
@@ -401,7 +401,7 @@ export default function CalendarClient() {
               style={{
                 fontWeight: 700,
                 fontSize: 15,
-                color: "#2C1820",
+                color: "#0F172A",
                 marginBottom: 5,
               }}
             >
@@ -482,10 +482,10 @@ export default function CalendarClient() {
                 onClick={handleCancelEdit}
                 style={{
                   height: 40,
-                  background: "#FFF8FA",
-                  border: "1px solid #F4D8DE",
+                  background: "#F8FAFC",
+                  border: "1px solid #E2E8F0",
                   borderRadius: 10,
-                  color: "#A87888",
+                  color: "#64748B",
                   fontWeight: 600,
                   fontSize: 13,
                   cursor: "pointer",
@@ -499,8 +499,8 @@ export default function CalendarClient() {
                 style={{
                   height: 40,
                   background: saving
-                    ? "#F0A0B0"
-                    : "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                    ? "#3B82F6"
+                    : "#2563EB",
                   border: "none",
                   borderRadius: 10,
                   color: "white",
@@ -521,15 +521,15 @@ export default function CalendarClient() {
               style={{
                 display: "grid",
                 gridTemplateColumns: "1fr 1fr",
-                background: "#FFF8FA",
+                background: "#F8FAFC",
                 borderRadius: 14,
                 padding: "16px 20px",
-                border: "1px solid #F4D8DE",
+                border: "1px solid #E2E8F0",
               }}
             >
               <div>
                 <div style={fieldLabel}>Ngày</div>
-                <div style={{ fontSize: 18, fontWeight: 700, color: "#2C1820" }}>
+                <div style={{ fontSize: 18, fontWeight: 700, color: "#0F172A" }}>
                   {formatDayMonth(selected.scheduledDate)}
                 </div>
               </div>
@@ -539,7 +539,7 @@ export default function CalendarClient() {
                   style={{
                     fontSize: 15,
                     fontWeight: 700,
-                    color: "#2C1820",
+                    color: "#0F172A",
                     fontFamily: "monospace",
                   }}
                 >
@@ -588,8 +588,8 @@ export default function CalendarClient() {
               {student.type === "offline" && student.address && (
                 <div
                   style={{
-                    background: "#FFF8FA",
-                    border: "1px solid #F4D8DE",
+                    background: "#F8FAFC",
+                    border: "1px solid #E2E8F0",
                     borderRadius: 10,
                     padding: "10px 14px",
                     display: "flex",
@@ -598,7 +598,7 @@ export default function CalendarClient() {
                     overflow: "hidden",
                   }}
                 >
-                  <span style={{ fontSize: 13, color: "#C4A0A8", flexShrink: 0 }}>
+                  <span style={{ fontSize: 13, color: "#94A3B8", flexShrink: 0 }}>
                     🏠
                   </span>
                   <span
@@ -622,8 +622,8 @@ export default function CalendarClient() {
               <div
                 style={{
                   marginTop: 10,
-                  background: "#FFF8FA",
-                  border: "1px solid #F4D8DE",
+                  background: "#F8FAFC",
+                  border: "1px solid #E2E8F0",
                   borderRadius: 10,
                   padding: "10px 14px",
                 }}
@@ -643,7 +643,7 @@ export default function CalendarClient() {
                 marginTop: 14,
                 textAlign: "center",
                 padding: "11px 0",
-                background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                background: "#2563EB",
                 borderRadius: 12,
                 color: "white",
                 fontWeight: 700,
@@ -668,7 +668,7 @@ export default function CalendarClient() {
           padding: isMobile ? "0 16px" : "0 32px",
           display: "flex",
           alignItems: "center",
-          borderBottom: "1px solid #F4D8DE",
+          borderBottom: "1px solid #E2E8F0",
           background: "rgba(255,255,255,0.92)",
           backdropFilter: "blur(12px)",
           position: "sticky",
@@ -690,7 +690,7 @@ export default function CalendarClient() {
               style={{
                 fontSize: "22px",
                 fontWeight: 600,
-                color: "#2C1820",
+                color: "#0F172A",
                 letterSpacing: "-0.5px",
                 margin: 0,
               }}
@@ -702,7 +702,7 @@ export default function CalendarClient() {
                 display: "flex",
                 alignItems: "center",
                 gap: 7,
-                color: showFixedSchedule ? "#C45870" : "#A87888",
+                color: showFixedSchedule ? "#1D4ED8" : "#64748B",
                 fontSize: 12,
                 fontWeight: 600,
                 cursor: "pointer",
@@ -723,9 +723,9 @@ export default function CalendarClient() {
                 style={{
                   fontSize: "12px",
                   fontWeight: 600,
-                  color: "#C45870",
-                  background: "#FFF0F3",
-                  border: "1px solid #F4D8DE",
+                  color: "#1D4ED8",
+                  background: "#EFF6FF",
+                  border: "1px solid #E2E8F0",
                   borderRadius: 9999,
                   padding: "6px 10px",
                   whiteSpace: "nowrap",
@@ -744,7 +744,7 @@ export default function CalendarClient() {
                   style={{
                     fontSize: "13px",
                     fontWeight: 500,
-                    color: "#2C1820",
+                    color: "#0F172A",
                     minWidth: isMobile ? "120px" : "160px",
                     textAlign: "center",
                   }}
@@ -771,7 +771,7 @@ export default function CalendarClient() {
               display: "flex",
               gap: "4px",
               padding: "8px 12px",
-              borderBottom: "1px solid #F4D8DE",
+              borderBottom: "1px solid #E2E8F0",
               background: "white",
               flexShrink: 0,
               position: "sticky",
@@ -793,9 +793,9 @@ export default function CalendarClient() {
                     border: "none",
                     cursor: "pointer",
                     background: isSelected
-                      ? "rgba(232,120,138,0.12)"
+                      ? "rgba(37,99,235,0.12)"
                       : "transparent",
-                    color: isSelected ? "#E8788A" : "#6B4858",
+                    color: isSelected ? "#2563EB" : "#475569",
                     fontWeight: isSelected ? 600 : 400,
                     display: "flex",
                     flexDirection: "column",
@@ -822,7 +822,7 @@ export default function CalendarClient() {
                         width: "4px",
                         height: "4px",
                         borderRadius: "50%",
-                        background: "#E8788A",
+                        background: "#2563EB",
                       }}
                     />
                   )}
@@ -846,7 +846,7 @@ export default function CalendarClient() {
                 <div
                   style={{
                     textAlign: "center",
-                    color: "#A87888",
+                    color: "#64748B",
                     fontSize: "13px",
                     paddingTop: "32px",
                   }}
@@ -862,7 +862,7 @@ export default function CalendarClient() {
                       href={`/students/${session.student.id}`}
                       style={{
                         background: "white",
-                        border: "1px solid #F4D8DE",
+                        border: "1px solid #E2E8F0",
                         borderRadius: "12px",
                         padding: "14px 16px",
                         cursor: "pointer",
@@ -870,13 +870,13 @@ export default function CalendarClient() {
                         textDecoration: "none",
                       }}
                     >
-                      <div style={{ fontWeight: 600, fontSize: "14px", color: "#2C1820" }}>
+                      <div style={{ fontWeight: 600, fontSize: "14px", color: "#0F172A" }}>
                         {session.student.name}
                       </div>
-                      <div style={{ fontSize: "13px", color: "#A87888", marginTop: "3px", fontFamily: "monospace" }}>
+                      <div style={{ fontSize: "13px", color: "#64748B", marginTop: "3px", fontFamily: "monospace" }}>
                         {session.startTime} – {session.endTime}
                       </div>
-                      <div style={{ fontSize: "11px", color: "#C45870", marginTop: 7, fontWeight: 600 }}>
+                      <div style={{ fontSize: "11px", color: "#1D4ED8", marginTop: 7, fontWeight: 600 }}>
                         Xem và sửa tại hồ sơ học sinh →
                       </div>
                     </Link>
@@ -887,7 +887,7 @@ export default function CalendarClient() {
               <div
                 style={{
                   textAlign: "center",
-                  color: "#A87888",
+                  color: "#64748B",
                   fontSize: "13px",
                   paddingTop: "32px",
                 }}
@@ -904,7 +904,7 @@ export default function CalendarClient() {
                     onClick={() => setSelected(session)}
                     style={{
                       background: "white",
-                      border: "1px solid #F4D8DE",
+                      border: "1px solid #E2E8F0",
                       borderRadius: "12px",
                       padding: "14px 16px",
                       cursor: "pointer",
@@ -915,7 +915,7 @@ export default function CalendarClient() {
                       style={{
                         fontWeight: 600,
                         fontSize: "14px",
-                        color: "#2C1820",
+                        color: "#0F172A",
                       }}
                     >
                       {session.bill.student.name}
@@ -923,7 +923,7 @@ export default function CalendarClient() {
                     <div
                       style={{
                         fontSize: "13px",
-                        color: "#A87888",
+                        color: "#64748B",
                         marginTop: "3px",
                         fontFamily: "monospace",
                       }}
@@ -946,15 +946,15 @@ export default function CalendarClient() {
                           display: "flex",
                           alignItems: "flex-start",
                           gap: "6px",
-                          color: "#6B4858",
+                          color: "#475569",
                           fontSize: "13px",
                           lineHeight: 1.45,
                           marginTop: "8px",
                           paddingTop: "7px",
-                          borderTop: "1px solid #F4D8DE",
+                          borderTop: "1px solid #E2E8F0",
                         }}
                       >
-                        <span style={{ flexShrink: 0, color: "#C45870", fontWeight: 700 }}>
+                        <span style={{ flexShrink: 0, color: "#1D4ED8", fontWeight: 700 }}>
                           Ghi chú
                         </span>
                         <span>{sessionNote}</span>
@@ -973,7 +973,7 @@ export default function CalendarClient() {
         <div
           style={{
             background: "white",
-            border: "1px solid #F4D8DE",
+            border: "1px solid #E2E8F0",
             margin: "20px 32px 32px",
             borderRadius: "12px",
             paddingBottom: "40px",
@@ -983,10 +983,10 @@ export default function CalendarClient() {
           <div
             style={{
               display: "flex",
-              borderBottom: "1px solid #F4D8DE",
+              borderBottom: "1px solid #E2E8F0",
               position: "sticky",
               top: "64px",
-              background: "#FFF8FA",
+              background: "#F8FAFC",
               zIndex: 5,
             }}
           >
@@ -994,7 +994,7 @@ export default function CalendarClient() {
               style={{
                 width: "56px",
                 flexShrink: 0,
-                borderRight: "1px solid #F4D8DE",
+                borderRight: "1px solid #E2E8F0",
               }}
             />
             {calendarColumns.map((column) => {
@@ -1008,14 +1008,14 @@ export default function CalendarClient() {
                     flex: 1,
                     padding: "10px 0",
                     textAlign: "center",
-                    borderRight: "1px solid #F4D8DE",
+                    borderRight: "1px solid #E2E8F0",
                   }}
                 >
                   <div
                     style={{
                       fontSize: "11px",
                       fontWeight: 500,
-                      color: "#A87888",
+                      color: "#64748B",
                       textTransform: "uppercase",
                       letterSpacing: "0.4px",
                     }}
@@ -1029,18 +1029,18 @@ export default function CalendarClient() {
                           ? {
                               display: "inline-block",
                               marginTop: "4px",
-                              background: "#E8788A",
+                              background: "#2563EB",
                               color: "white",
                               borderRadius: "9999px",
                               padding: "2px 9px",
                               fontSize: "12px",
                               fontWeight: 700,
-                              boxShadow: "0 2px 8px rgba(232,120,138,0.45)",
+                              boxShadow: "0 2px 8px rgba(37,99,235,0.45)",
                             }
                           : {
                               display: "inline-block",
                               marginTop: "4px",
-                              color: "#A87888",
+                              color: "#64748B",
                               padding: "2px 8px",
                               fontSize: "12px",
                             }
@@ -1067,7 +1067,7 @@ export default function CalendarClient() {
               style={{
                 width: "56px",
                 flexShrink: 0,
-                borderRight: "1px solid #F4D8DE",
+                borderRight: "1px solid #E2E8F0",
                 position: "relative",
                 height: `${dynamicGridH}px`,
               }}
@@ -1096,7 +1096,7 @@ export default function CalendarClient() {
                 flex: 1,
                 display: "flex",
                 height: `${dynamicGridH}px`,
-                backgroundImage: `repeating-linear-gradient(to bottom, #F4D8DE 0px, #F4D8DE 1px, transparent 1px, transparent ${HOUR_H}px)`,
+                backgroundImage: `repeating-linear-gradient(to bottom, #E2E8F0 0px, #E2E8F0 1px, transparent 1px, transparent ${HOUR_H}px)`,
                 backgroundSize: `100% ${HOUR_H}px`,
               }}
             >
@@ -1107,10 +1107,10 @@ export default function CalendarClient() {
                     style={{
                       flex: 1,
                       position: "relative",
-                      borderRight: "1px solid #F4D8DE",
+                      borderRight: "1px solid #E2E8F0",
                       height: `${dynamicGridH}px`,
                       background: column.isToday
-                        ? "rgba(232,120,138,0.04)"
+                        ? "rgba(37,99,235,0.04)"
                         : "transparent",
                       transition: "background 300ms ease",
                     }}
@@ -1161,7 +1161,7 @@ export default function CalendarClient() {
                               style={{
                                 fontSize: "11px",
                                 fontWeight: 700,
-                                color: "rgba(44,24,32,0.85)",
+                                color: "rgba(15,23,42,0.85)",
                                 whiteSpace: "nowrap",
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
@@ -1173,7 +1173,7 @@ export default function CalendarClient() {
                             <div
                               style={{
                                 fontSize: "10px",
-                                color: "rgba(44,24,32,0.55)",
+                                color: "rgba(15,23,42,0.55)",
                                 marginTop: "1px",
                                 fontFamily: "monospace",
                               }}
@@ -1183,7 +1183,7 @@ export default function CalendarClient() {
                             <div
                               style={{
                                 fontSize: "9px",
-                                color: "rgba(44,24,32,0.45)",
+                                color: "rgba(15,23,42,0.45)",
                                 marginTop: "3px",
                                 fontWeight: 500,
                               }}
@@ -1200,10 +1200,10 @@ export default function CalendarClient() {
                                   gap: "3px",
                                   alignItems: "baseline",
                                   fontSize: "9px",
-                                  color: "rgba(44,24,32,0.78)",
+                                  color: "rgba(15,23,42,0.78)",
                                   marginTop: "5px",
                                   paddingTop: "4px",
-                                  borderTop: "1px solid rgba(44,24,32,0.12)",
+                                  borderTop: "1px solid rgba(15,23,42,0.12)",
                                   fontWeight: 600,
                                   lineHeight: 1.25,
                                   whiteSpace: "nowrap",
@@ -1211,7 +1211,7 @@ export default function CalendarClient() {
                                   textOverflow: "ellipsis",
                                 }}
                               >
-                                <span style={{ flexShrink: 0, color: "rgba(44,24,32,0.6)" }}>
+                                <span style={{ flexShrink: 0, color: "rgba(15,23,42,0.6)" }}>
                                   Ghi chú:
                                 </span>
                                 <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
@@ -1263,7 +1263,7 @@ export default function CalendarClient() {
                                 style={{
                                   fontSize: "11px",
                                   fontWeight: 700,
-                                  color: "rgba(44,24,32,0.85)",
+                                  color: "rgba(15,23,42,0.85)",
                                   whiteSpace: "nowrap",
                                   overflow: "hidden",
                                   textOverflow: "ellipsis",
@@ -1275,7 +1275,7 @@ export default function CalendarClient() {
                               <div
                                 style={{
                                   fontSize: "10px",
-                                  color: "rgba(44,24,32,0.55)",
+                                  color: "rgba(15,23,42,0.55)",
                                   marginTop: "1px",
                                   fontFamily: "monospace",
                                 }}
@@ -1285,7 +1285,7 @@ export default function CalendarClient() {
                               <div
                                 style={{
                                   fontSize: "9px",
-                                  color: "rgba(44,24,32,0.45)",
+                                  color: "rgba(15,23,42,0.45)",
                                   marginTop: "3px",
                                   fontWeight: 500,
                                 }}
@@ -1323,7 +1323,7 @@ export default function CalendarClient() {
               marginBottom: 20,
             }}
           >
-            <span style={{ fontWeight: 700, fontSize: 16, color: "#2C1820" }}>
+            <span style={{ fontWeight: 700, fontSize: 16, color: "#0F172A" }}>
               {isEditing ? "Chỉnh sửa buổi học" : "Chi tiết buổi học"}
             </span>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -1334,14 +1334,14 @@ export default function CalendarClient() {
                   style={{
                     width: 32,
                     height: 32,
-                    background: "#FFF8FA",
-                    border: "1px solid #F4D8DE",
+                    background: "#F8FAFC",
+                    border: "1px solid #E2E8F0",
                     borderRadius: 8,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     cursor: "pointer",
-                    color: "#A87888",
+                    color: "#64748B",
                   }}
                 >
                   <Pencil size={14} />
@@ -1351,14 +1351,14 @@ export default function CalendarClient() {
                 style={{
                   width: 32,
                   height: 32,
-                  background: "#FFF8FA",
-                  border: "1px solid #F4D8DE",
+                  background: "#F8FAFC",
+                  border: "1px solid #E2E8F0",
                   borderRadius: 8,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   cursor: "pointer",
-                  color: "#A87888",
+                  color: "#64748B",
                   flexShrink: 0,
                 }}
               >

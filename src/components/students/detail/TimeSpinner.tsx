@@ -36,12 +36,12 @@ export function TimeSpinnerCol({
   const btn: React.CSSProperties = {
     width: 44,
     height: 30,
-    background: "#F8F0F4",
-    border: "1px solid #F4D8DE",
+    background: "#F1F5F9",
+    border: "1px solid #E2E8F0",
     borderRadius: 8,
     cursor: "pointer",
     fontSize: 11,
-    color: "#A87888",
+    color: "#64748B",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -49,23 +49,23 @@ export function TimeSpinnerCol({
   const box: React.CSSProperties = {
     width: 56,
     height: 52,
-    background: "#F8F0F4",
-    border: "1px solid #F4D8DE",
+    background: "#F1F5F9",
+    border: "1px solid #E2E8F0",
     borderRadius: 12,
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     fontSize: 26,
     fontWeight: 700,
-    color: "#2C1820",
+    color: "#0F172A",
     cursor: "text",
   };
   const editBox: React.CSSProperties = {
     ...box,
-    border: "2px solid #E8788A",
+    border: "2px solid #2563EB",
     outline: "none",
     textAlign: "center",
-    background: "#FFF8FA",
+    background: "#F8FAFC",
   };
 
   function commitH(val: string) {
@@ -97,7 +97,7 @@ export function TimeSpinnerCol({
         style={{
           fontSize: 11,
           fontWeight: 600,
-          color: "#A87888",
+          color: "#64748B",
           marginBottom: 4,
         }}
       >
@@ -148,7 +148,7 @@ export function TimeSpinnerCol({
           >
             ▼
           </button>
-          <span style={{ fontSize: 10, color: "#A87888", marginTop: 2 }}>
+          <span style={{ fontSize: 10, color: "#64748B", marginTop: 2 }}>
             giờ
           </span>
         </div>
@@ -156,7 +156,7 @@ export function TimeSpinnerCol({
           style={{
             fontSize: 24,
             fontWeight: 700,
-            color: "#2C1820",
+            color: "#0F172A",
             paddingTop: 34,
             lineHeight: 1,
           }}
@@ -218,7 +218,7 @@ export function TimeSpinnerCol({
           >
             ▼
           </button>
-          <span style={{ fontSize: 10, color: "#A87888", marginTop: 2 }}>
+          <span style={{ fontSize: 10, color: "#64748B", marginTop: 2 }}>
             phút
           </span>
         </div>

@@ -34,27 +34,27 @@ function parseTime(t: string): [number, number] {
 
 const hdrStyle: React.CSSProperties = {
   height: 64, padding: "0 32px", display: "flex", alignItems: "center",
-  borderBottom: "1px solid #F4D8DE", background: "rgba(255,255,255,0.92)",
+  borderBottom: "1px solid #E2E8F0", background: "rgba(255,255,255,0.92)",
   backdropFilter: "blur(12px)", position: "sticky", top: 0, zIndex: 10, flexShrink: 0,
 };
 
 const cardStyle: React.CSSProperties = {
-  background: "white", border: "1px solid #F4D8DE", borderRadius: 16,
+  background: "white", border: "1px solid #E2E8F0", borderRadius: 16,
 };
 
 const labelStyle: React.CSSProperties = {
-  fontSize: 11, fontWeight: 600, color: "#A87888", letterSpacing: "0.5px",
+  fontSize: 11, fontWeight: 600, color: "#64748B", letterSpacing: "0.5px",
   textTransform: "uppercase", marginBottom: 4,
 };
 
 const colHdr: React.CSSProperties = {
-  fontSize: 11, fontWeight: 600, color: "#A87888", letterSpacing: "0.5px", textTransform: "uppercase",
+  fontSize: 11, fontWeight: 600, color: "#64748B", letterSpacing: "0.5px", textTransform: "uppercase",
 };
 
 const badgeStyle: React.CSSProperties = {
   display: "inline-flex", alignItems: "center", gap: 5,
-  padding: "4px 10px", background: "#FFF8FA", border: "1px solid #F4D8DE",
-  borderRadius: 8, fontSize: 13, color: "#2C1820", cursor: "pointer",
+  padding: "4px 10px", background: "#F8FAFC", border: "1px solid #E2E8F0",
+  borderRadius: 8, fontSize: 13, color: "#0F172A", cursor: "pointer",
   transition: "border-color 120ms ease", width: "fit-content",
 };
 
@@ -66,26 +66,26 @@ function TimeSpinner({
   const mIdx = Math.max(0, MINS.indexOf(MINS.find((x) => x === m) ?? 0));
 
   const btn: React.CSSProperties = {
-    width: 36, height: 28, background: "#F8F0F4", border: "1px solid #F4D8DE",
-    borderRadius: 8, cursor: "pointer", fontSize: 11, color: "#A87888",
+    width: 36, height: 28, background: "#F1F5F9", border: "1px solid #E2E8F0",
+    borderRadius: 8, cursor: "pointer", fontSize: 11, color: "#64748B",
     display: "flex", alignItems: "center", justifyContent: "center",
   };
   const box: React.CSSProperties = {
-    width: 52, height: 48, background: "#F8F0F4", border: "1px solid #F4D8DE",
+    width: 52, height: 48, background: "#F1F5F9", border: "1px solid #E2E8F0",
     borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center",
-    fontSize: 22, fontWeight: 700, color: "#2C1820",
+    fontSize: 22, fontWeight: 700, color: "#0F172A",
   };
 
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-      <span style={{ fontSize: 11, color: "#A87888", fontWeight: 600 }}>{label}</span>
+      <span style={{ fontSize: 11, color: "#64748B", fontWeight: 600 }}>{label}</span>
       <div style={{ display: "flex", gap: 4, alignItems: "flex-start" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
           <button style={btn} onClick={() => onChange(`${pad((h + 1) % 24)}:${pad(MINS[mIdx])}`)}>▲</button>
           <div style={box}>{pad(h)}</div>
           <button style={btn} onClick={() => onChange(`${pad((h - 1 + 24) % 24)}:${pad(MINS[mIdx])}`)}>▼</button>
         </div>
-        <span style={{ fontSize: 20, fontWeight: 700, color: "#2C1820", paddingTop: 28 }}>:</span>
+        <span style={{ fontSize: 20, fontWeight: 700, color: "#0F172A", paddingTop: 28 }}>:</span>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
           <button style={btn} onClick={() => onChange(`${pad(h)}:${pad(MINS[(mIdx + 1) % MINS.length])}`)}>▲</button>
           <div style={box}>{pad(MINS[mIdx])}</div>
@@ -212,7 +212,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
       );
     }
     return (
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "#A87888" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "#64748B" }}>
         Đang tải...
       </div>
     );
@@ -235,7 +235,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
               onClick={() => router.push(`/students/${bill.student.id}`)}
               style={{
                 display: "flex", alignItems: "center", gap: 6, padding: "5px 12px",
-                background: "#FFF0F5", border: "1px solid #F4D8DE", borderRadius: 8,
+                background: "#FFF0F5", border: "1px solid #E2E8F0", borderRadius: 8,
                 cursor: "pointer", fontSize: 13, color: "#C06070", fontWeight: 500,
               }}
             >
@@ -243,8 +243,8 @@ export default function BillDetailClient({ billId }: { billId: number }) {
             </button>
             {!isMobile && (
               <>
-                <span style={{ color: "#D4A0B0", fontSize: 14 }}>/</span>
-                <span style={{ fontSize: 15, fontWeight: 600, color: "#2C1820" }}>Chi tiết hóa đơn</span>
+                <span style={{ color: "#94A3B8", fontSize: 14 }}>/</span>
+                <span style={{ fontSize: 15, fontWeight: 600, color: "#0F172A" }}>Chi tiết hóa đơn</span>
               </>
             )}
           </div>
@@ -255,8 +255,8 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                 <button
                   onClick={exitEditMode}
                   style={{
-                    padding: "5px 14px", borderRadius: 8, border: "1px solid #F4D8DE",
-                    background: "white", color: "#A87888", fontWeight: 500, fontSize: 13, cursor: "pointer",
+                    padding: "5px 14px", borderRadius: 8, border: "1px solid #E2E8F0",
+                    background: "white", color: "#64748B", fontWeight: 500, fontSize: 13, cursor: "pointer",
                   }}
                 >
                   Huỷ
@@ -265,8 +265,8 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                 <button
                   onClick={enterEditMode}
                   style={{
-                    padding: "5px 14px", borderRadius: 8, border: "1px solid #F4D8DE",
-                    background: "white", color: "#A87888", fontWeight: 500, fontSize: 13, cursor: "pointer",
+                    padding: "5px 14px", borderRadius: 8, border: "1px solid #E2E8F0",
+                    background: "white", color: "#64748B", fontWeight: 500, fontSize: 13, cursor: "pointer",
                   }}
                 >
                   Chỉnh sửa
@@ -279,8 +279,8 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                 <button
                   style={{
                     padding: "5px 12px", borderRadius: 8,
-                    border: "1px solid #FECDD3", background: "#FFF1F2",
-                    color: "#E11D48", fontWeight: 500, fontSize: 13, cursor: "pointer",
+                    border: "1px solid #FECACA", background: "#FEF2F2",
+                    color: "#DC2626", fontWeight: 500, fontSize: 13, cursor: "pointer",
                     display: "flex", alignItems: "center", gap: 5,
                   }}
                 >
@@ -300,7 +300,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   <AlertDialogAction
                     onClick={deleteBill}
                     disabled={deleteLoading}
-                    style={{ background: "#E11D48", color: "white" }}
+                    style={{ background: "#DC2626", color: "white" }}
                   >
                     {deleteLoading ? "Đang xoá..." : "Xoá hóa đơn"}
                   </AlertDialogAction>
@@ -322,8 +322,8 @@ export default function BillDetailClient({ billId }: { billId: number }) {
               {/* Name + status */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
                 <div>
-                  <div style={{ fontSize: 18, fontWeight: 700, color: "#2C1820", lineHeight: 1.2 }}>{bill.student.name}</div>
-                  <div style={{ fontSize: 12, color: "#A87888", marginTop: 3 }}>
+                  <div style={{ fontSize: 18, fontWeight: 700, color: "#0F172A", lineHeight: 1.2 }}>{bill.student.name}</div>
+                  <div style={{ fontSize: 12, color: "#64748B", marginTop: 3 }}>
                     {bill.student.subject === "english" ? "Tiếng Anh" : "Tiếng Trung"}
                   </div>
                 </div>
@@ -339,7 +339,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
               {/* Amount + sessions count */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 10 }}>
                 <div>
-                  <div style={{ fontSize: 11, color: "#A87888", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 2 }}>Học phí</div>
+                  <div style={{ fontSize: 11, color: "#64748B", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 2 }}>Học phí</div>
                   {isEditing ? (
                     <input
                       type="number"
@@ -347,25 +347,25 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       onChange={(e) => setEditAmount(e.target.value)}
                       style={{
                         width: 130, height: 34, padding: "0 10px",
-                        background: "#FFF8FA", border: "1px solid #ECC8D0",
-                        borderRadius: 8, fontSize: 17, fontWeight: 700, color: "#E8788A",
+                        background: "#F8FAFC", border: "1px solid #E2E8F0",
+                        borderRadius: 8, fontSize: 17, fontWeight: 700, color: "#2563EB",
                       }}
                     />
                   ) : (
-                    <div style={{ fontSize: 22, fontWeight: 800, color: "#E8788A" }}>{formatMoneyVND(bill.totalAmount)}</div>
+                    <div style={{ fontSize: 22, fontWeight: 800, color: "#2563EB" }}>{formatMoneyVND(bill.totalAmount)}</div>
                   )}
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: "#2C1820" }}>{attended}/{totalSessions} buổi</div>
-                  <div style={{ fontSize: 12, color: "#E8788A", fontWeight: 700 }}>{pct}%</div>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: "#0F172A" }}>{attended}/{totalSessions} buổi</div>
+                  <div style={{ fontSize: 12, color: "#2563EB", fontWeight: 700 }}>{pct}%</div>
                 </div>
               </div>
 
               {/* Progress bar */}
-              <div style={{ height: 7, background: "#F4D8DE", borderRadius: 99, overflow: "hidden", marginBottom: isPaid ? 0 : 14 }}>
+              <div style={{ height: 7, background: "#E2E8F0", borderRadius: 99, overflow: "hidden", marginBottom: isPaid ? 0 : 14 }}>
                 <div style={{
                   height: "100%", width: `${pct}%`,
-                  background: "linear-gradient(90deg,#E8788A,#F0A0B0)",
+                  background: "#2563EB",
                   borderRadius: 99, transition: "width 600ms ease",
                 }} />
               </div>
@@ -377,7 +377,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   disabled={saveLoading}
                   style={{
                     width: "100%", height: 40, border: "none", borderRadius: 10, cursor: "pointer",
-                    background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                    background: "#2563EB",
                     color: "white", fontWeight: 600, fontSize: 13, marginBottom: 8,
                     opacity: saveLoading ? 0.7 : 1,
                   }}
@@ -392,8 +392,8 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   <AlertDialogTrigger asChild>
                     <button style={{
                       width: "100%", height: 40, borderRadius: 12, cursor: "pointer",
-                      background: "#FFF8FA", border: "1px solid #F4D8DE",
-                      color: "#E8788A", fontWeight: 600, fontSize: 13,
+                      background: "#F8FAFC", border: "1px solid #E2E8F0",
+                      color: "#2563EB", fontWeight: 600, fontSize: 13,
                     }}>
                       Hoàn tác thanh toán
                     </button>
@@ -422,7 +422,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   <AlertDialogTrigger asChild>
                     <button style={{
                       width: "100%", height: 44, border: "none", borderRadius: 12, cursor: "pointer",
-                      background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                      background: "#2563EB",
                       color: "white", fontWeight: 700, fontSize: 14,
                     }}>
                       Đánh dấu đã thanh toán
@@ -438,7 +438,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                             Lưu ý: còn {totalSessions - attended} buổi chưa điểm danh.
                           </span>
                         )}
-                        <span style={{ display: "block", marginTop: 4, color: "#A87888", fontSize: 12 }}>
+                        <span style={{ display: "block", marginTop: 4, color: "#64748B", fontSize: 12 }}>
                           Bạn có thể hoàn tác sau nếu đánh dấu nhầm.
                         </span>
                       </AlertDialogDescription>
@@ -456,8 +456,8 @@ export default function BillDetailClient({ billId }: { billId: number }) {
 
             {/* Sessions list card */}
             <div style={{ ...cardStyle, overflow: "hidden", flexShrink: 0 }}>
-              <div style={{ padding: "16px 20px 12px", borderBottom: "1px solid #FDE8EC" }}>
-                <h2 style={{ fontSize: 15, fontWeight: 700, color: "#2C1820", margin: 0 }}>
+              <div style={{ padding: "16px 20px 12px", borderBottom: "1px solid #EFF6FF" }}>
+                <h2 style={{ fontSize: 15, fontWeight: 700, color: "#0F172A", margin: 0 }}>
                   Danh sách buổi học
                 </h2>
               </div>
@@ -465,21 +465,21 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                 <div key={s.id} style={{
                   display: "flex", alignItems: "center", gap: 12,
                   padding: "12px 20px",
-                  borderBottom: i < sorted.length - 1 ? "1px solid #FDE8EC" : "none",
-                  background: s.isAttended ? "rgba(232,120,138,0.04)" : "transparent",
+                  borderBottom: i < sorted.length - 1 ? "1px solid #EFF6FF" : "none",
+                  background: s.isAttended ? "rgba(37,99,235,0.04)" : "transparent",
                 }}>
-                  <span style={{ fontSize: 12, color: "#C4A0A8", fontWeight: 700, width: 18, flexShrink: 0, textAlign: "right" }}>{i + 1}</span>
+                  <span style={{ fontSize: 12, color: "#94A3B8", fontWeight: 700, width: 18, flexShrink: 0, textAlign: "right" }}>{i + 1}</span>
 
                   {/* Date */}
                   <div style={{ flex: 1 }}>
                     {isPaid ? (
-                      <div style={{ fontSize: 14, fontWeight: 600, color: "#2C1820" }}>{fmtDate(s.scheduledDate)}</div>
+                      <div style={{ fontSize: 14, fontWeight: 600, color: "#0F172A" }}>{fmtDate(s.scheduledDate)}</div>
                     ) : (
                       <DatePicker
                         value={s.scheduledDate}
                         onChange={(d) => saveSession(s.id, { scheduledDate: d })}
                         trigger={
-                          <div style={{ fontSize: 14, fontWeight: 600, color: "#2C1820", cursor: "pointer", display: "block" }}>
+                          <div style={{ fontSize: 14, fontWeight: 600, color: "#0F172A", cursor: "pointer", display: "block" }}>
                             {fmtDate(s.scheduledDate)}
                           </div>
                         }
@@ -487,7 +487,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                     )}
                     {/* Time */}
                     {isPaid ? (
-                      <div style={{ fontSize: 12, color: "#A87888", marginTop: 2 }}>{s.startTime} – {s.endTime}</div>
+                      <div style={{ fontSize: 12, color: "#64748B", marginTop: 2 }}>{s.startTime} – {s.endTime}</div>
                     ) : (
                       <Popover
                         open={timeEdit?.id === s.id && timeEdit.open}
@@ -495,7 +495,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       >
                         <PopoverTrigger asChild>
                           <div
-                            style={{ fontSize: 12, color: "#A87888", marginTop: 2, cursor: "pointer", display: "inline-block" }}
+                            style={{ fontSize: 12, color: "#64748B", marginTop: 2, cursor: "pointer", display: "inline-block" }}
                             onClick={() => setTimeEdit({ id: s.id, start: s.startTime, end: s.endTime, open: true })}
                           >
                             {s.startTime} – {s.endTime}
@@ -503,11 +503,11 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                         </PopoverTrigger>
                         <PopoverContent style={{
                           width: 280, padding: 20, borderRadius: 18,
-                          border: "1px solid #F4D8DE",
-                          boxShadow: "0 8px 32px rgba(232,120,138,0.15)",
+                          border: "1px solid #E2E8F0",
+                          boxShadow: "0 8px 32px rgba(37,99,235,0.15)",
                           background: "white",
                         }}>
-                          <p style={{ fontWeight: 700, fontSize: 14, color: "#2C1820", margin: "0 0 16px" }}>Chỉnh giờ học</p>
+                          <p style={{ fontWeight: 700, fontSize: 14, color: "#0F172A", margin: "0 0 16px" }}>Chỉnh giờ học</p>
                           {timeEdit?.id === s.id && (
                             <div style={{ display: "flex", gap: 20, justifyContent: "center", marginBottom: 16 }}>
                               <TimeSpinner label="Bắt đầu" value={timeEdit.start} onChange={(v) => setTimeEdit({ ...timeEdit, start: v })} />
@@ -515,7 +515,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                             </div>
                           )}
                           <button onClick={async () => { if (!timeEdit) return; await saveSession(s.id, { startTime: timeEdit.start, endTime: timeEdit.end }); setTimeEdit(null); }}
-                            style={{ width: "100%", height: 36, border: "none", borderRadius: 10, cursor: "pointer", background: "linear-gradient(135deg,#E8788A,#F0A0B0)", color: "white", fontWeight: 600, fontSize: 13 }}>
+                            style={{ width: "100%", height: 36, border: "none", borderRadius: 10, cursor: "pointer", background: "#2563EB", color: "white", fontWeight: 600, fontSize: 13 }}>
                             Lưu
                           </button>
                         </PopoverContent>
@@ -536,12 +536,12 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       onClick={() => removeSession(s.id)}
                       style={{
                         width: 28, height: 28, borderRadius: "50%",
-                        background: "#FFF1F2", border: "1px solid #FECDD3",
+                        background: "#FEF2F2", border: "1px solid #FECACA",
                         cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
                         flexShrink: 0,
                       }}
                     >
-                      <Trash2 size={13} color="#E11D48" />
+                      <Trash2 size={13} color="#DC2626" />
                     </button>
                   )}
                 </div>
@@ -552,10 +552,10 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                 <div style={{
                   margin: "12px 20px 8px",
                   padding: "14px 16px",
-                  background: "#FFF8FA", borderRadius: 10, border: "1px dashed #F4D8DE",
+                  background: "#F8FAFC", borderRadius: 10, border: "1px dashed #E2E8F0",
                   display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap",
                 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "#A87888", whiteSpace: "nowrap", display: "flex", alignItems: "center" }}>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: "#64748B", whiteSpace: "nowrap", display: "flex", alignItems: "center" }}>
                     <Plus size={13} style={{ marginRight: 4 }} />
                     Thêm buổi:
                   </span>
@@ -564,8 +564,8 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                     onChange={(d) => setNewSession((p) => ({ ...p, scheduledDate: d }))}
                     trigger={
                       <span style={{
-                        padding: "5px 12px", borderRadius: 8, border: "1px solid #F4D8DE",
-                        background: "white", fontSize: 13, cursor: "pointer", color: newSession.scheduledDate ? "#2C1820" : "#A87888",
+                        padding: "5px 12px", borderRadius: 8, border: "1px solid #E2E8F0",
+                        background: "white", fontSize: 13, cursor: "pointer", color: newSession.scheduledDate ? "#0F172A" : "#64748B",
                       }}>
                         {newSession.scheduledDate ? newSession.scheduledDate : "Chọn ngày"}
                       </span>
@@ -574,17 +574,17 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   <Popover>
                     <PopoverTrigger asChild>
                       <span style={{
-                        padding: "5px 12px", borderRadius: 8, border: "1px solid #F4D8DE",
-                        background: "white", fontSize: 13, cursor: "pointer", color: "#2C1820",
+                        padding: "5px 12px", borderRadius: 8, border: "1px solid #E2E8F0",
+                        background: "white", fontSize: 13, cursor: "pointer", color: "#0F172A",
                       }}>
                         {newSession.startTime} – {newSession.endTime}
                       </span>
                     </PopoverTrigger>
                     <PopoverContent style={{
                       width: 280, padding: 20, borderRadius: 18,
-                      border: "1px solid #F4D8DE", boxShadow: "0 8px 32px rgba(232,120,138,0.15)", background: "white",
+                      border: "1px solid #E2E8F0", boxShadow: "0 8px 32px rgba(37,99,235,0.15)", background: "white",
                     }}>
-                      <p style={{ fontWeight: 700, fontSize: 14, color: "#2C1820", margin: "0 0 16px" }}>Giờ học</p>
+                      <p style={{ fontWeight: 700, fontSize: 14, color: "#0F172A", margin: "0 0 16px" }}>Giờ học</p>
                       <div style={{ display: "flex", gap: 20, justifyContent: "center", marginBottom: 16 }}>
                         <TimeSpinner
                           label="Bắt đầu"
@@ -604,7 +604,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                     disabled={addingSession}
                     style={{
                       padding: "6px 16px", borderRadius: 8, border: "none", cursor: "pointer",
-                      background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                      background: "#2563EB",
                       color: "white", fontWeight: 600, fontSize: 13,
                       opacity: addingSession ? 0.7 : 1,
                     }}
@@ -626,7 +626,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
               <div style={{ display: "flex", gap: "48px" }}>
                 <div>
                   <div style={labelStyle}>Học sinh</div>
-                  <div style={{ fontSize: 17, fontWeight: 700, color: "#2C1820" }}>{bill.student.name}</div>
+                  <div style={{ fontSize: 17, fontWeight: 700, color: "#0F172A" }}>{bill.student.name}</div>
                 </div>
                 <div>
                   <div style={labelStyle}>Học phí</div>
@@ -637,17 +637,17 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       onChange={(e) => setEditAmount(e.target.value)}
                       style={{
                         width: 140, height: 34, padding: "0 10px",
-                        background: "#FFF8FA", border: "1px solid #ECC8D0",
-                        borderRadius: 8, fontSize: 15, fontWeight: 700, color: "#2C1820",
+                        background: "#F8FAFC", border: "1px solid #E2E8F0",
+                        borderRadius: 8, fontSize: 15, fontWeight: 700, color: "#0F172A",
                       }}
                     />
                   ) : (
-                    <div style={{ fontSize: 17, fontWeight: 700, color: "#2C1820" }}>{formatMoneyVND(bill.totalAmount)}</div>
+                    <div style={{ fontSize: 17, fontWeight: 700, color: "#0F172A" }}>{formatMoneyVND(bill.totalAmount)}</div>
                   )}
                 </div>
                 <div>
                   <div style={labelStyle}>Tiến độ</div>
-                  <div style={{ fontSize: 17, fontWeight: 700, color: "#2C1820" }}>{attended}/{totalSessions} buổi đã học</div>
+                  <div style={{ fontSize: 17, fontWeight: 700, color: "#0F172A" }}>{attended}/{totalSessions} buổi đã học</div>
                 </div>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -664,7 +664,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                     disabled={saveLoading}
                     style={{
                       padding: "7px 18px", borderRadius: 10, border: "none", cursor: "pointer",
-                      background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                      background: "#2563EB",
                       color: "white", fontWeight: 600, fontSize: 13,
                       opacity: saveLoading ? 0.7 : 1,
                     }}
@@ -677,8 +677,8 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                     <AlertDialogTrigger asChild>
                       <button style={{
                         padding: "7px 18px", borderRadius: 10, cursor: "pointer",
-                        background: "#FFF8FA", border: "1px solid #F4D8DE",
-                        color: "#E8788A", fontWeight: 600, fontSize: 13,
+                        background: "#F8FAFC", border: "1px solid #E2E8F0",
+                        color: "#2563EB", fontWeight: 600, fontSize: 13,
                       }}>
                         Hoàn tác thanh toán
                       </button>
@@ -705,7 +705,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                     <AlertDialogTrigger asChild>
                       <button style={{
                         padding: "7px 18px", borderRadius: 10, border: "none", cursor: "pointer",
-                        background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                        background: "#2563EB",
                         color: "white", fontWeight: 600, fontSize: 13,
                       }}>
                         Đánh dấu đã thanh toán
@@ -721,7 +721,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                               Lưu ý: còn {totalSessions - attended} buổi chưa điểm danh.
                             </span>
                           )}
-                          <span style={{ display: "block", marginTop: 4, color: "#A87888", fontSize: 12 }}>
+                          <span style={{ display: "block", marginTop: 4, color: "#64748B", fontSize: 12 }}>
                             Bạn có thể hoàn tác sau nếu đánh dấu nhầm.
                           </span>
                         </AlertDialogDescription>
@@ -741,15 +741,15 @@ export default function BillDetailClient({ billId }: { billId: number }) {
             {/* Progress card */}
             <div style={{ ...cardStyle, padding: "20px 28px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                <span style={{ fontSize: 14, fontWeight: 500, color: "#2C1820" }}>
+                <span style={{ fontSize: 14, fontWeight: 500, color: "#0F172A" }}>
                   {attended}/{totalSessions} buổi đã học
                 </span>
-                <span style={{ fontSize: 14, fontWeight: 700, color: "#E8788A" }}>{pct}%</span>
+                <span style={{ fontSize: 14, fontWeight: 700, color: "#2563EB" }}>{pct}%</span>
               </div>
-              <div style={{ height: 8, background: "#F4D8DE", borderRadius: 99, overflow: "hidden" }}>
+              <div style={{ height: 8, background: "#E2E8F0", borderRadius: 99, overflow: "hidden" }}>
                 <div style={{
                   height: "100%", width: `${pct}%`,
-                  background: "linear-gradient(90deg,#E8788A,#F0A0B0)",
+                  background: "#2563EB",
                   borderRadius: 99, transition: "width 600ms ease",
                 }} />
               </div>
@@ -757,7 +757,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
 
             {/* Sessions table */}
             <div style={{ ...cardStyle, padding: "20px 28px" }}>
-              <h2 style={{ fontSize: 15, fontWeight: 700, color: "#2C1820", margin: "0 0 16px" }}>
+              <h2 style={{ fontSize: 15, fontWeight: 700, color: "#0F172A", margin: "0 0 16px" }}>
                 Danh sách buổi học
               </h2>
               {(
@@ -787,12 +787,12 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   }}
                 >
                   {/* # */}
-                  <span style={{ fontSize: 13, color: "#A87888", fontWeight: 500 }}>{i + 1}</span>
+                  <span style={{ fontSize: 13, color: "#64748B", fontWeight: 500 }}>{i + 1}</span>
 
                   {/* Date — DatePicker */}
                   {isPaid ? (
                     <span style={{ ...badgeStyle, cursor: "default" }}>
-                      <Calendar size={12} color="#C4909A" />
+                      <Calendar size={12} color="#94A3B8" />
                       {fmtDate(s.scheduledDate)}
                     </span>
                   ) : (
@@ -801,7 +801,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       onChange={(d) => saveSession(s.id, { scheduledDate: d })}
                       trigger={
                         <span style={badgeStyle}>
-                          <Calendar size={12} color="#C4909A" />
+                          <Calendar size={12} color="#94A3B8" />
                           {fmtDate(s.scheduledDate)}
                         </span>
                       }
@@ -811,7 +811,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   {/* Time — custom popover */}
                   {isPaid ? (
                     <span style={{ ...badgeStyle, cursor: "default" }}>
-                      <Clock size={12} color="#C4909A" />
+                      <Clock size={12} color="#94A3B8" />
                       {s.startTime} – {s.endTime}
                     </span>
                   ) : (
@@ -826,17 +826,17 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                           style={badgeStyle}
                           onClick={() => setTimeEdit({ id: s.id, start: s.startTime, end: s.endTime, open: true })}
                         >
-                          <Clock size={12} color="#C4909A" />
+                          <Clock size={12} color="#94A3B8" />
                           {s.startTime} – {s.endTime}
                         </span>
                       </PopoverTrigger>
                       <PopoverContent style={{
                         width: 280, padding: 20, borderRadius: 18,
-                        border: "1px solid #F4D8DE",
-                        boxShadow: "0 8px 32px rgba(232,120,138,0.15)",
+                        border: "1px solid #E2E8F0",
+                        boxShadow: "0 8px 32px rgba(37,99,235,0.15)",
                         background: "white",
                       }}>
-                        <p style={{ fontWeight: 700, fontSize: 14, color: "#2C1820", margin: "0 0 16px" }}>Chỉnh giờ học</p>
+                        <p style={{ fontWeight: 700, fontSize: 14, color: "#0F172A", margin: "0 0 16px" }}>Chỉnh giờ học</p>
                         {timeEdit?.id === s.id && (
                           <div style={{ display: "flex", gap: 20, justifyContent: "center", marginBottom: 16 }}>
                             <TimeSpinner
@@ -859,7 +859,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                           }}
                           style={{
                             width: "100%", height: 36, border: "none", borderRadius: 10, cursor: "pointer",
-                            background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                            background: "#2563EB",
                             color: "white", fontWeight: 600, fontSize: 13,
                           }}
                         >
@@ -894,15 +894,15 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       }}
                       style={{
                         width: "100%", height: 32, padding: "0 8px",
-                        background: "#FFF8FA", border: "1px solid #ECC8D0",
-                        borderRadius: 8, fontSize: 13, color: "#2C1820", outline: "none",
+                        background: "#F8FAFC", border: "1px solid #E2E8F0",
+                        borderRadius: 8, fontSize: 13, color: "#0F172A", outline: "none",
                       }}
                     />
                   ) : (
                     <span
                       onClick={() => !isPaid && setEditingNotes({ id: s.id, value: s.notes ?? "" })}
                       style={{
-                        fontSize: 13, color: s.notes ? "#2C1820" : "#D4B0B8",
+                        fontSize: 13, color: s.notes ? "#0F172A" : "#D4B0B8",
                         cursor: isPaid ? "default" : "text",
                         minHeight: 24, display: "block",
                         padding: "4px 6px", borderRadius: 6,
@@ -921,11 +921,11 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                         onClick={() => removeSession(s.id)}
                         style={{
                           width: 28, height: 28, borderRadius: "50%",
-                          background: "#FFF1F2", border: "1px solid #FECDD3",
+                          background: "#FEF2F2", border: "1px solid #FECACA",
                           cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
                         }}
                       >
-                        <Trash2 size={13} color="#E11D48" />
+                        <Trash2 size={13} color="#DC2626" />
                       </button>
                     </div>
                   )}
@@ -936,10 +936,10 @@ export default function BillDetailClient({ billId }: { billId: number }) {
               {isEditing && (
                 <div style={{
                   marginTop: 12, padding: "14px 16px",
-                  background: "#FFF8FA", borderRadius: 10, border: "1px dashed #F4D8DE",
+                  background: "#F8FAFC", borderRadius: 10, border: "1px dashed #E2E8F0",
                   display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap",
                 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "#A87888", whiteSpace: "nowrap", display: "flex", alignItems: "center" }}>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: "#64748B", whiteSpace: "nowrap", display: "flex", alignItems: "center" }}>
                     <Plus size={13} style={{ marginRight: 4 }} />
                     Thêm buổi:
                   </span>
@@ -948,8 +948,8 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                     onChange={(d) => setNewSession((p) => ({ ...p, scheduledDate: d }))}
                     trigger={
                       <span style={{
-                        padding: "5px 12px", borderRadius: 8, border: "1px solid #F4D8DE",
-                        background: "white", fontSize: 13, cursor: "pointer", color: newSession.scheduledDate ? "#2C1820" : "#A87888",
+                        padding: "5px 12px", borderRadius: 8, border: "1px solid #E2E8F0",
+                        background: "white", fontSize: 13, cursor: "pointer", color: newSession.scheduledDate ? "#0F172A" : "#64748B",
                       }}>
                         {newSession.scheduledDate ? newSession.scheduledDate : "Chọn ngày"}
                       </span>
@@ -958,17 +958,17 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   <Popover>
                     <PopoverTrigger asChild>
                       <span style={{
-                        padding: "5px 12px", borderRadius: 8, border: "1px solid #F4D8DE",
-                        background: "white", fontSize: 13, cursor: "pointer", color: "#2C1820",
+                        padding: "5px 12px", borderRadius: 8, border: "1px solid #E2E8F0",
+                        background: "white", fontSize: 13, cursor: "pointer", color: "#0F172A",
                       }}>
                         {newSession.startTime} – {newSession.endTime}
                       </span>
                     </PopoverTrigger>
                     <PopoverContent style={{
                       width: 280, padding: 20, borderRadius: 18,
-                      border: "1px solid #F4D8DE", boxShadow: "0 8px 32px rgba(232,120,138,0.15)", background: "white",
+                      border: "1px solid #E2E8F0", boxShadow: "0 8px 32px rgba(37,99,235,0.15)", background: "white",
                     }}>
-                      <p style={{ fontWeight: 700, fontSize: 14, color: "#2C1820", margin: "0 0 16px" }}>Giờ học</p>
+                      <p style={{ fontWeight: 700, fontSize: 14, color: "#0F172A", margin: "0 0 16px" }}>Giờ học</p>
                       <div style={{ display: "flex", gap: 20, justifyContent: "center", marginBottom: 16 }}>
                         <TimeSpinner
                           label="Bắt đầu"
@@ -988,7 +988,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                     disabled={addingSession}
                     style={{
                       padding: "6px 16px", borderRadius: 8, border: "none", cursor: "pointer",
-                      background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                      background: "#2563EB",
                       color: "white", fontWeight: 600, fontSize: 13,
                       opacity: addingSession ? 0.7 : 1,
                     }}

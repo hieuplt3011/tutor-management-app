@@ -1,25 +1,26 @@
 export const STUDENT_COLORS = [
+  // Blues, greens, yellows, teals and slate only: the app avoids pink and purple.
   // Row 1
-  { hex: "#ABDEE6", bg: "linear-gradient(150deg,#ABDEE6,#C5EBF0)", shadow: "rgba(171,222,230,0.35)" },
-  { hex: "#CBAACB", bg: "linear-gradient(150deg,#CBAACB,#DBBFDB)", shadow: "rgba(203,170,203,0.35)" },
-  { hex: "#FFCCB6", bg: "linear-gradient(150deg,#FFCCB6,#FFD9C8)", shadow: "rgba(255,204,182,0.35)" },
-  { hex: "#F3B0C3", bg: "linear-gradient(150deg,#F3B0C3,#F8C5D3)", shadow: "rgba(243,176,195,0.35)" },
+  { hex: "#93C5FD", bg: "#93C5FD", shadow: "rgba(147,197,253,0.30)" },
+  { hex: "#60A5FA", bg: "#60A5FA", shadow: "rgba(96,165,250,0.30)" },
+  { hex: "#2563EB", bg: "#2563EB", shadow: "rgba(37,99,235,0.30)" },
+  { hex: "#BFDBFE", bg: "#BFDBFE", shadow: "rgba(191,219,254,0.30)" },
   // Row 2
-  { hex: "#C6DBDA", bg: "linear-gradient(150deg,#C6DBDA,#D6E8E7)", shadow: "rgba(198,219,218,0.35)" },
-  { hex: "#FED7C3", bg: "linear-gradient(150deg,#FED7C3,#FEE4D5)", shadow: "rgba(254,215,195,0.35)" },
-  { hex: "#ECD5E3", bg: "linear-gradient(150deg,#ECD5E3,#F3E3EE)", shadow: "rgba(236,213,227,0.35)" },
+  { hex: "#86EFAC", bg: "#86EFAC", shadow: "rgba(134,239,172,0.30)" },
+  { hex: "#4ADE80", bg: "#4ADE80", shadow: "rgba(74,222,128,0.30)" },
+  { hex: "#16A34A", bg: "#16A34A", shadow: "rgba(22,163,74,0.30)" },
   // Row 3
-  { hex: "#FF968A", bg: "linear-gradient(150deg,#FF968A,#FFAEA5)", shadow: "rgba(255,150,138,0.35)" },
-  { hex: "#FFAEA5", bg: "linear-gradient(150deg,#FFAEA5,#FFC3BC)", shadow: "rgba(255,174,165,0.35)" },
-  { hex: "#FFC8A2", bg: "linear-gradient(150deg,#FFC8A2,#FFD5B8)", shadow: "rgba(255,200,162,0.35)" },
+  { hex: "#FDE68A", bg: "#FDE68A", shadow: "rgba(253,230,138,0.30)" },
+  { hex: "#FCD34D", bg: "#FCD34D", shadow: "rgba(252,211,77,0.30)" },
+  { hex: "#F59E0B", bg: "#F59E0B", shadow: "rgba(245,158,11,0.30)" },
   // Row 4
-  { hex: "#8FCACA", bg: "linear-gradient(150deg,#8FCACA,#AADADA)", shadow: "rgba(143,202,202,0.35)" },
-  { hex: "#CCE2CB", bg: "linear-gradient(150deg,#CCE2CB,#DBECDA)", shadow: "rgba(204,226,203,0.35)" },
-  { hex: "#97C1A9", bg: "linear-gradient(150deg,#97C1A9,#AECFBB)", shadow: "rgba(151,193,169,0.35)" },
+  { hex: "#5EEAD4", bg: "#5EEAD4", shadow: "rgba(94,234,212,0.30)" },
+  { hex: "#14B8A6", bg: "#14B8A6", shadow: "rgba(20,184,166,0.30)" },
+  { hex: "#A5F3FC", bg: "#A5F3FC", shadow: "rgba(165,243,252,0.30)" },
   // Row 5
-  { hex: "#FCB9AA", bg: "linear-gradient(150deg,#FCB9AA,#FDCCC0)", shadow: "rgba(252,185,170,0.35)" },
-  { hex: "#A2E1DB", bg: "linear-gradient(150deg,#A2E1DB,#BBEAE6)", shadow: "rgba(162,225,219,0.35)" },
-  { hex: "#55CBCD", bg: "linear-gradient(150deg,#55CBCD,#7DD8DA)", shadow: "rgba(85,203,205,0.35)" },
+  { hex: "#22D3EE", bg: "#22D3EE", shadow: "rgba(34,211,238,0.30)" },
+  { hex: "#CBD5E1", bg: "#CBD5E1", shadow: "rgba(203,213,225,0.30)" },
+  { hex: "#64748B", bg: "#64748B", shadow: "rgba(100,116,139,0.30)" },
 ] as const;
 
 export type StudentColor = (typeof STUDENT_COLORS)[number];

@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { ChevronLeft, ChevronRight, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { navItems } from "./nav-items";
+import { BrandMark } from "./BrandMark";
 
 interface SidebarProps {
   user: { name?: string | null; email?: string | null; image?: string | null };
@@ -47,14 +47,14 @@ export default function Sidebar({ user }: SidebarProps) {
       {/* Header */}
       {expanded ? (
         <div className="flex items-center gap-2.5 px-3 h-16 border-b border-border shrink-0">
-          <Image src="/logo-myclass.webp" alt="MyClass" width={36} height={36} className="rounded-lg shrink-0" />
+          <BrandMark />
           <div className="flex flex-col min-w-0 flex-1">
-            <span className="text-sm font-semibold text-[#2C1820] leading-tight truncate">MyClass</span>
-            <span className="text-[11px] text-[#A87888] leading-tight truncate">Quản lý dạy học</span>
+            <span className="text-sm font-semibold text-[#0F172A] leading-tight truncate">MyClass</span>
+            <span className="text-[11px] text-[#64748B] leading-tight truncate">Quản lý dạy học</span>
           </div>
           <button
             onClick={toggle}
-            className="w-7 h-7 rounded-lg flex items-center justify-center text-[#A87888] hover:bg-primary/10 transition-colors shrink-0"
+            className="w-7 h-7 rounded-lg flex items-center justify-center text-[#64748B] hover:bg-primary/10 transition-colors shrink-0"
             title="Thu gọn"
           >
             <ChevronLeft size={16} />
@@ -64,9 +64,9 @@ export default function Sidebar({ user }: SidebarProps) {
         <button
           onClick={toggle}
           title="Mở rộng"
-          className="h-16 w-full flex items-center justify-center border-b border-border shrink-0 transition-colors hover:bg-[rgba(232,120,138,0.06)]"
+          className="h-16 w-full flex items-center justify-center border-b border-border shrink-0 transition-colors hover:bg-primary/5"
         >
-          <Image src="/logo-myclass.webp" alt="MyClass" width={36} height={36} className="rounded-lg shrink-0" />
+          <BrandMark />
         </button>
       )}
 
@@ -102,7 +102,7 @@ export default function Sidebar({ user }: SidebarProps) {
         {!expanded && (
           <button
             onClick={toggle}
-            className="w-full py-3 flex items-center justify-center text-[#A87888] hover:bg-primary/10 transition-colors border-b border-border"
+            className="w-full py-3 flex items-center justify-center text-[#64748B] hover:bg-primary/10 transition-colors border-b border-border"
             title="Mở rộng"
           >
             <ChevronRight size={16} />
@@ -113,7 +113,7 @@ export default function Sidebar({ user }: SidebarProps) {
           !expanded && "justify-center px-0"
         )}>
           <div
-            className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-pink-300 flex items-center justify-center text-white text-xs font-semibold shrink-0"
+            className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-xs font-semibold shrink-0"
             title={user.name ?? user.email ?? ""}
           >
             {initials}
@@ -121,15 +121,15 @@ export default function Sidebar({ user }: SidebarProps) {
           {expanded && (
             <>
               <div className="flex flex-col min-w-0 flex-1">
-                <span className="text-[13px] font-medium text-[#2C1820] truncate leading-tight">
+                <span className="text-[13px] font-medium text-[#0F172A] truncate leading-tight">
                   {user.name ?? user.email ?? "Người dùng"}
                 </span>
-                <span className="text-[11px] text-[#A87888] leading-tight">Giáo viên</span>
+                <span className="text-[11px] text-[#64748B] leading-tight">Giáo viên</span>
               </div>
               <button
                 onClick={signOut}
                 disabled={signingOut}
-                className="w-7 h-7 rounded-lg flex items-center justify-center text-[#A87888] hover:bg-red-50 hover:text-red-400 transition-colors shrink-0 disabled:opacity-50"
+                className="w-7 h-7 rounded-lg flex items-center justify-center text-[#64748B] hover:bg-red-50 hover:text-red-400 transition-colors shrink-0 disabled:opacity-50"
                 title="Đăng xuất"
               >
                 <LogOut size={15} />
@@ -141,7 +141,7 @@ export default function Sidebar({ user }: SidebarProps) {
           <button
             onClick={signOut}
             disabled={signingOut}
-            className="w-full py-2.5 flex items-center justify-center text-[#A87888] hover:bg-red-50 hover:text-red-400 transition-colors border-t border-border disabled:opacity-50"
+            className="w-full py-2.5 flex items-center justify-center text-[#64748B] hover:bg-red-50 hover:text-red-400 transition-colors border-t border-border disabled:opacity-50"
             title="Đăng xuất"
           >
             <LogOut size={15} />

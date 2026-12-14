@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { QueryProvider } from "@/components/providers/QueryProvider";
@@ -7,7 +7,8 @@ import { ServiceWorkerRegistrar } from "@/components/providers/ServiceWorkerRegi
 import { VersionWatcher } from "@/components/providers/VersionWatcher";
 import { getBuildId } from "@/lib/build-id";
 
-const inter = Inter({ subsets: ["latin"] });
+// Be Vietnam Pro renders Vietnamese diacritics cleanly.
+const font = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "600", "700"] });
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
@@ -45,13 +46,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#E8788A",
+  themeColor: "#2563EB",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi">
-      <body className={inter.className}>
+      <body className={font.className}>
         <QueryProvider>
           {children}
         </QueryProvider>

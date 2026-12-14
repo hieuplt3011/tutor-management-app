@@ -4,11 +4,11 @@ import type { CSSProperties } from "react";
 export const CHART_COLORS = {
   paid: "#1a8a3c",
   unpaid: "#b45309",
-  total: "#E8788A",
-  muted: "#A87888",
-  axis: "#C4A0A8",
-  grid: "rgba(244, 216, 222, 0.9)",
-  surface: "#FFF8FA",
+  total: "#2563EB",
+  muted: "#64748B",
+  axis: "#94A3B8",
+  grid: "rgba(226,232,240, 0.9)",
+  surface: "#F8FAFC",
 } as const;
 
 /** Compact VND for axis ticks (e.g. 1.2tr, 500k). */
@@ -34,7 +34,7 @@ function trimNum(n: number): string {
 
 export const chartCardStyle: CSSProperties = {
   background: "white",
-  border: "1px solid #F4D8DE",
+  border: "1px solid #E2E8F0",
   borderRadius: "12px",
   padding: "16px 18px",
   overflow: "hidden",
@@ -43,6 +43,6 @@ export const chartCardStyle: CSSProperties = {
 export const chartTitleStyle: CSSProperties = {
   fontSize: "14px",
   fontWeight: 600,
-  color: "#2C1820",
+  color: "#0F172A",
   margin: "0 0 12px",
 };

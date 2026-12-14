@@ -37,15 +37,15 @@ export function TimePicker({ label, value, onChange, onConfirm, open, onOpenChan
   }
 
   const arrowBtn: React.CSSProperties = {
-    width: 48, height: 36, background: "#F8F0F4", border: "1px solid #F4D8DE",
+    width: 48, height: 36, background: "#F1F5F9", border: "1px solid #E2E8F0",
     borderRadius: 10, cursor: "pointer", display: "flex", alignItems: "center",
-    justifyContent: "center", fontSize: 12, color: "#A87888", flexShrink: 0,
+    justifyContent: "center", fontSize: 12, color: "#64748B", flexShrink: 0,
   };
 
   const numBox: React.CSSProperties = {
-    width: 64, height: 64, background: "#F8F0F4", border: "1px solid #F4D8DE",
+    width: 64, height: 64, background: "#F1F5F9", border: "1px solid #E2E8F0",
     borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center",
-    fontSize: 36, fontWeight: 700, color: "#2C1820",
+    fontSize: 36, fontWeight: 700, color: "#0F172A",
   };
 
   return (
@@ -54,11 +54,11 @@ export function TimePicker({ label, value, onChange, onConfirm, open, onOpenChan
       <PopoverContent
         style={{
           width: 260, padding: 24, borderRadius: 20,
-          border: "1px solid #F4D8DE", boxShadow: "0 8px 32px rgba(232,120,138,0.15)",
+          border: "1px solid #E2E8F0", boxShadow: "0 8px 32px rgba(37,99,235,0.15)",
           background: "white",
         }}
       >
-        <p style={{ fontWeight: 700, fontSize: 15, color: "#2C1820", margin: "0 0 20px" }}>{label}</p>
+        <p style={{ fontWeight: 700, fontSize: 15, color: "#0F172A", margin: "0 0 20px" }}>{label}</p>
 
         <div style={{ display: "flex", alignItems: "flex-start", gap: 8, justifyContent: "center", marginBottom: 20 }}>
           {/* Hours column */}
@@ -66,17 +66,17 @@ export function TimePicker({ label, value, onChange, onConfirm, open, onOpenChan
             <button style={arrowBtn} onClick={incHour}>▲</button>
             <div style={numBox}>{pad(h)}</div>
             <button style={arrowBtn} onClick={decHour}>▼</button>
-            <span style={{ fontSize: 11, color: "#A87888", marginTop: 2 }}>giờ</span>
+            <span style={{ fontSize: 11, color: "#64748B", marginTop: 2 }}>giờ</span>
           </div>
 
-          <span style={{ fontSize: 32, fontWeight: 700, color: "#2C1820", paddingTop: 40, lineHeight: 1 }}>:</span>
+          <span style={{ fontSize: 32, fontWeight: 700, color: "#0F172A", paddingTop: 40, lineHeight: 1 }}>:</span>
 
           {/* Minutes column */}
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
             <button style={arrowBtn} onClick={incMin}>▲</button>
             <div style={numBox}>{pad(MINUTES[minIdx])}</div>
             <button style={arrowBtn} onClick={decMin}>▼</button>
-            <span style={{ fontSize: 11, color: "#A87888", marginTop: 2 }}>phút</span>
+            <span style={{ fontSize: 11, color: "#64748B", marginTop: 2 }}>phút</span>
           </div>
         </div>
 
@@ -84,7 +84,7 @@ export function TimePicker({ label, value, onChange, onConfirm, open, onOpenChan
           onClick={handleConfirm}
           style={{
             width: "100%", height: 36,
-            background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+            background: "#2563EB",
             border: "none", borderRadius: 10,
             color: "white", fontWeight: 600, fontSize: 13, cursor: "pointer",
           }}

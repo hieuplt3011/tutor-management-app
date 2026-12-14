@@ -6,6 +6,8 @@ import { Switch } from "@/components/ui/switch";
 import useIsMobile from "@/hooks/use-is-mobile";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { api } from "@/lib/api-client";
+import BillingSettingsCard from "./BillingSettingsCard";
+import Link from "next/link";
 
 interface Props {
   userEmail: string;
@@ -46,19 +48,19 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array {
 
 const cardStyle: React.CSSProperties = {
   background: "white",
-  border: "1px solid #F4D8DE",
+  border: "1px solid #E2E8F0",
   borderRadius: "12px",
   padding: "22px 24px",
 };
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
-  background: "#FFF8FA",
-  border: "1px solid #F4D8DE",
+  background: "#F8FAFC",
+  border: "1px solid #E2E8F0",
   borderRadius: "12px",
   padding: "9px 12px",
   fontSize: "14px",
-  color: "#2C1820",
+  color: "#0F172A",
   outline: "none",
   fontFamily: "inherit",
 };
@@ -67,7 +69,7 @@ const labelStyle: React.CSSProperties = {
   display: "block",
   fontSize: "12px",
   fontWeight: 500,
-  color: "#6B4858",
+  color: "#475569",
   marginBottom: "6px",
 };
 
@@ -140,37 +142,44 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
 
   const hdrStyle: React.CSSProperties = {
     height: "64px", padding: isMobile ? "0 16px" : "0 32px", display: "flex", alignItems: "center",
-    borderBottom: "1px solid #F4D8DE", background: "rgba(255,255,255,0.92)",
+    borderBottom: "1px solid #E2E8F0", background: "rgba(255,255,255,0.92)",
     backdropFilter: "blur(12px)", position: "sticky", top: 0, zIndex: 10, flexShrink: 0,
   };
 
   return (
     <div className="flex flex-col h-full overflow-auto">
       <div style={hdrStyle}>
-        <h1 style={{ fontSize: "20px", fontWeight: 600, color: "#2C1820", letterSpacing: "-0.4px", margin: 0 }}>
+        <h1 style={{ fontSize: "20px", fontWeight: 600, color: "#0F172A", letterSpacing: "-0.4px", margin: 0 }}>
           Cài đặt
         </h1>
       </div>
 
     <div style={{ padding: isMobile ? "16px" : "24px 32px", maxWidth: "560px", width: "100%" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        <BillingSettingsCard />
+
+        <div style={cardStyle}>
+          <div style={{ fontSize: "14px", fontWeight: 600, color: "#0F172A", marginBottom: "4px" }}>Khác</div>
+          <Link href="/report" style={{ fontSize: "13px", color: "#2563EB" }}>Báo cáo hoá đơn (theo hoá đơn cũ) →</Link>
+        </div>
+
         {/* Notifications */}
         <div style={cardStyle}>
-          <div style={{ fontSize: "14px", fontWeight: 600, color: "#2C1820", marginBottom: "4px" }}>
+          <div style={{ fontSize: "14px", fontWeight: 600, color: "#0F172A", marginBottom: "4px" }}>
             Thông báo nhắc nhở
           </div>
-          <div style={{ fontSize: "13px", color: "#A87888", marginBottom: "20px" }}>
+          <div style={{ fontSize: "13px", color: "#64748B", marginBottom: "20px" }}>
             Nhận nhắc nhở về lịch dạy và hóa đơn mỗi ngày
           </div>
 
           <div style={{
             display: "flex", alignItems: "center", justifyContent: "space-between",
-            padding: "14px 16px", background: "#FFF8FA",
-            border: "1px solid #F4D8DE", borderRadius: "8px", marginBottom: "12px",
+            padding: "14px 16px", background: "#F8FAFC",
+            border: "1px solid #E2E8F0", borderRadius: "8px", marginBottom: "12px",
           }}>
             <div>
-              <div style={{ fontSize: "14px", fontWeight: 500, color: "#2C1820" }}>Push notification</div>
-              <div style={{ fontSize: "12px", color: "#A87888" }}>Bật thông báo trên trình duyệt</div>
+              <div style={{ fontSize: "14px", fontWeight: 500, color: "#0F172A" }}>Push notification</div>
+              <div style={{ fontSize: "12px", color: "#64748B" }}>Bật thông báo trên trình duyệt</div>
             </div>
             <Switch checked={enabled} onCheckedChange={setEnabled} disabled={saving} />
           </div>
@@ -180,7 +189,7 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
             disabled={saving}
             style={{
               width: "100%",
-              background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+              background: "#2563EB",
               color: "white",
               border: "none",
               borderRadius: "10px",
@@ -202,9 +211,9 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
             style={{
               width: "100%",
               marginTop: "8px",
-              background: "#FFF8FA",
-              color: "#E8788A",
-              border: "1px solid #F4D8DE",
+              background: "#F8FAFC",
+              color: "#2563EB",
+              border: "1px solid #E2E8F0",
               borderRadius: "10px",
               padding: "10px 0",
               fontSize: "13px",
@@ -219,7 +228,7 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
 
         {/* Account info */}
         <div style={cardStyle}>
-          <div style={{ fontSize: "14px", fontWeight: 600, color: "#2C1820", marginBottom: "16px" }}>
+          <div style={{ fontSize: "14px", fontWeight: 600, color: "#0F172A", marginBottom: "16px" }}>
             Thông tin tài khoản
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -241,7 +250,7 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
               disabled={savingName}
               style={{
                 width: "100%",
-                background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+                background: "#2563EB",
                 color: "white",
                 border: "none",
                 borderRadius: "10px",
@@ -264,9 +273,9 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
             disabled={signingOut}
             style={{
               width: "100%",
-              background: "#FFF8FA",
-              color: "#E8788A",
-              border: "1px solid #F4D8DE",
+              background: "#F8FAFC",
+              color: "#2563EB",
+              border: "1px solid #E2E8F0",
               borderRadius: "10px",
               padding: "12px 0",
               fontSize: "14px",
@@ -276,12 +285,12 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
               transition: "all 0.2s",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = "#FFE8EE";
-              e.currentTarget.style.borderColor = "#E8788A";
+              e.currentTarget.style.background = "#EFF6FF";
+              e.currentTarget.style.borderColor = "#2563EB";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = "#FFF8FA";
-              e.currentTarget.style.borderColor = "#F4D8DE";
+              e.currentTarget.style.background = "#F8FAFC";
+              e.currentTarget.style.borderColor = "#E2E8F0";
             }}
           >
             {signingOut ? "Đang đăng xuất..." : "Đăng xuất"}

@@ -18,23 +18,23 @@ export default function GlobalError({
           alignItems: "center",
           justifyContent: "center",
           gap: 16,
-          background: "#FFF8FA",
+          background: "#F8FAFC",
           fontFamily: "system-ui, -apple-system, sans-serif",
           textAlign: "center",
           padding: 24,
         }}
       >
         <div style={{ fontSize: 44 }}>😿</div>
-        <h1 style={{ fontSize: 20, fontWeight: 600, color: "#2C1820", margin: 0 }}>
+        <h1 style={{ fontSize: 20, fontWeight: 600, color: "#0F172A", margin: 0 }}>
           Ứng dụng gặp sự cố
         </h1>
-        <p style={{ fontSize: 14, color: "#A87888", margin: 0, maxWidth: 380 }}>
+        <p style={{ fontSize: 14, color: "#64748B", margin: 0, maxWidth: 380 }}>
           MyClass không khởi động được trang này. Thử tải lại giúp mình nha.
         </p>
         <button
           onClick={reset}
           style={{
-            background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+            background: "#2563EB",
             color: "white",
             border: "none",
             borderRadius: 10,
@@ -47,7 +47,7 @@ export default function GlobalError({
           Tải lại
         </button>
         {error.digest && (
-          <code style={{ fontSize: 11, color: "#C4909A" }}>Mã lỗi: {error.digest}</code>
+          <code style={{ fontSize: 11, color: "#94A3B8" }}>Mã lỗi: {error.digest}</code>
         )}
       </body>
     </html>

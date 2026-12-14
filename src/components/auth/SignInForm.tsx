@@ -1,9 +1,9 @@
 "use client";
 
+import { BrandMark } from "@/components/layout/BrandMark";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { User, Lock, Loader2 } from "lucide-react";
 
 export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string }) {
@@ -34,12 +34,12 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
 
   const inputStyle: React.CSSProperties = {
     width: "100%",
-    background: "#FFF8FA",
-    border: "1px solid #F4D8DE",
+    background: "#F8FAFC",
+    border: "1px solid #E2E8F0",
     borderRadius: "12px",
     padding: "9px 12px 9px 36px",
     fontSize: "14px",
-    color: "#2C1820",
+    color: "#0F172A",
     outline: "none",
     fontFamily: "inherit",
   };
@@ -50,24 +50,21 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
         style={{
           background: "rgba(255,255,255,0.88)",
           backdropFilter: "blur(20px)",
-          border: "1px solid rgba(244,216,222,0.8)",
+          border: "1px solid rgba(226,232,240,0.8)",
           borderRadius: "24px",
           padding: "40px 36px",
           width: "100%",
           maxWidth: "400px",
-          boxShadow: "0 24px 64px rgba(200,80,100,0.12), 0 4px 16px rgba(200,80,100,0.08)",
+          boxShadow: "0 24px 64px rgba(15,23,42,0.08), 0 4px 16px rgba(15,23,42,0.05)",
         }}
       >
-        {/* Logo — the image already contains "MyClass" text */}
+        {/* Logo */}
         <div className="flex flex-col items-center" style={{ marginBottom: "32px" }}>
-          <Image
-            src="/logo-myclass.webp"
-            alt="MyClass"
-            width={640}
-            height={427}
-            style={{ width: "160px", height: "auto", marginBottom: "6px" }}
-          />
-          <p style={{ fontSize: "13px", color: "#A87888", marginTop: "2px" }}>
+          <div className="mb-3 flex items-center gap-2.5">
+            <BrandMark size={44} />
+            <span className="text-2xl font-bold text-foreground">MyClass</span>
+          </div>
+          <p style={{ fontSize: "13px", color: "#64748B", marginTop: "2px" }}>
             Quản lý dạy học thông minh
           </p>
         </div>
@@ -75,11 +72,11 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
         {/* Fields */}
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "14px", marginBottom: "20px" }}>
           <div>
-            <label style={{ display: "block", fontSize: "12px", fontWeight: 500, color: "#6B4858", marginBottom: "6px" }}>
+            <label style={{ display: "block", fontSize: "12px", fontWeight: 500, color: "#475569", marginBottom: "6px" }}>
               Email / Số điện thoại
             </label>
             <div className="relative">
-              <User size={15} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#A87888" }} />
+              <User size={15} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#64748B" }} />
               <input
                 type="email"
                 placeholder="example@gmail.com"
@@ -87,18 +84,18 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 style={inputStyle}
-                onFocus={(e) => { e.target.style.borderColor = "#E8788A"; e.target.style.boxShadow = "0 0 0 2px rgba(232,120,138,0.15)"; }}
-                onBlur={(e) => { e.target.style.borderColor = "#F4D8DE"; e.target.style.boxShadow = "none"; }}
+                onFocus={(e) => { e.target.style.borderColor = "#2563EB"; e.target.style.boxShadow = "0 0 0 2px rgba(37,99,235,0.15)"; }}
+                onBlur={(e) => { e.target.style.borderColor = "#E2E8F0"; e.target.style.boxShadow = "none"; }}
               />
             </div>
           </div>
 
           <div>
-            <label style={{ display: "block", fontSize: "12px", fontWeight: 500, color: "#6B4858", marginBottom: "6px" }}>
+            <label style={{ display: "block", fontSize: "12px", fontWeight: 500, color: "#475569", marginBottom: "6px" }}>
               Mật khẩu
             </label>
             <div className="relative">
-              <Lock size={15} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#A87888" }} />
+              <Lock size={15} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#64748B" }} />
               <input
                 type="password"
                 placeholder="••••••••"
@@ -106,14 +103,14 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 style={inputStyle}
-                onFocus={(e) => { e.target.style.borderColor = "#E8788A"; e.target.style.boxShadow = "0 0 0 2px rgba(232,120,138,0.15)"; }}
-                onBlur={(e) => { e.target.style.borderColor = "#F4D8DE"; e.target.style.boxShadow = "none"; }}
+                onFocus={(e) => { e.target.style.borderColor = "#2563EB"; e.target.style.boxShadow = "0 0 0 2px rgba(37,99,235,0.15)"; }}
+                onBlur={(e) => { e.target.style.borderColor = "#E2E8F0"; e.target.style.boxShadow = "none"; }}
               />
             </div>
           </div>
 
           {error && (
-            <p style={{ fontSize: "13px", color: "#E8788A", textAlign: "center" }}>{error}</p>
+            <p style={{ fontSize: "13px", color: "#2563EB", textAlign: "center" }}>{error}</p>
           )}
 
           <button
@@ -121,7 +118,7 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
             disabled={loading}
             style={{
               width: "100%",
-              background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
+              background: "#2563EB",
               color: "white",
               border: "none",
               borderRadius: "12px",
@@ -130,7 +127,7 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
               fontWeight: 600,
               cursor: loading ? "not-allowed" : "pointer",
               opacity: loading ? 0.7 : 1,
-              boxShadow: "0 4px 16px rgba(232,120,138,0.40)",
+              boxShadow: "0 4px 16px rgba(37,99,235,0.40)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -144,13 +141,13 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
           </button>
         </form>
 
-        <div style={{ textAlign: "center", fontSize: "12px", color: "#A87888" }}>
+        <div style={{ textAlign: "center", fontSize: "12px", color: "#64748B" }}>
           Quên mật khẩu?{" "}
           <a
             href="https://www.facebook.com/yuumiiiiiiii/"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "#E8788A", fontWeight: 600, cursor: "pointer", textDecoration: "none" }}
+            style={{ color: "#2563EB", fontWeight: 600, cursor: "pointer", textDecoration: "none" }}
           >
             Liên hệ hỗ trợ
           </a>

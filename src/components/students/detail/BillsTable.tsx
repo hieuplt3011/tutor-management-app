@@ -28,12 +28,12 @@ function DeleteBillButton({ billId, studentId }: { billId: number; studentId: nu
           onClick={(e) => e.stopPropagation()}
           style={{
             width: 28, height: 28, borderRadius: "50%",
-            background: "#FFF1F2", border: "1px solid #FECDD3",
+            background: "#FEF2F2", border: "1px solid #FECACA",
             cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
             flexShrink: 0,
           }}
         >
-          <Trash2 size={13} color="#E11D48" />
+          <Trash2 size={13} color="#DC2626" />
         </button>
       </AlertDialogTrigger>
       <AlertDialogContent>
@@ -48,7 +48,7 @@ function DeleteBillButton({ billId, studentId }: { billId: number; studentId: nu
           <AlertDialogAction
             onClick={handleDelete}
             disabled={isPending}
-            style={{ background: "#E11D48", color: "white" }}
+            style={{ background: "#DC2626", color: "white" }}
           >
             {isPending ? "Đang xoá..." : "Xoá"}
           </AlertDialogAction>
@@ -71,7 +71,7 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
       style={{
         background: "white",
         borderRadius: 16,
-        border: "1px solid #F4D8DE",
+        border: "1px solid #E2E8F0",
         padding: 24,
       }}
     >
@@ -84,17 +84,17 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
         }}
       >
         <h2
-          style={{ fontWeight: 700, fontSize: 16, color: "#2C1820", margin: 0 }}
+          style={{ fontWeight: 700, fontSize: 16, color: "#0F172A", margin: 0 }}
         >
           Lịch sử hóa đơn
         </h2>
-        <span style={{ fontSize: 13, color: "#A87888" }}>
+        <span style={{ fontSize: 13, color: "#64748B" }}>
           {bills.length} hóa đơn
         </span>
       </div>
 
       {bills.length === 0 ? (
-        <p style={{ color: "#C4A0A8", fontSize: 14 }}>Chưa có hóa đơn</p>
+        <p style={{ color: "#94A3B8", fontSize: 14 }}>Chưa có hóa đơn</p>
       ) : isMobile ? (
         /* ── Mobile: card list ── */
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -112,7 +112,7 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
                 onClick={() => router.push(`/bills/${b.id}`)}
                 style={{
                   background: "white",
-                  border: "1px solid #F4D8DE",
+                  border: "1px solid #E2E8F0",
                   borderRadius: 12,
                   padding: "14px 16px",
                   cursor: "pointer",
@@ -161,7 +161,7 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
                       style={{
                         width: 64,
                         height: 6,
-                        background: "#F4D8DE",
+                        background: "#E2E8F0",
                         borderRadius: 99,
                         overflow: "hidden",
                       }}
@@ -180,7 +180,7 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
                     </span>
                   </div>
                   <span
-                    style={{ fontSize: 14, fontWeight: 600, color: "#2C1820" }}
+                    style={{ fontSize: 14, fontWeight: 600, color: "#0F172A" }}
                   >
                     {formatMoneyVND(b.totalAmount)}
                   </span>
@@ -202,11 +202,11 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
                       textAlign: "left",
                       fontSize: 11,
                       fontWeight: 600,
-                      color: "#C4A0A8",
+                      color: "#94A3B8",
                       textTransform: "uppercase",
                       letterSpacing: "0.06em",
                       paddingBottom: 12,
-                      borderBottom: "1px solid #F4D8DE",
+                      borderBottom: "1px solid #E2E8F0",
                     }}
                   >
                     {col}
@@ -225,12 +225,12 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
                   : 0;
               const isPaid = b.status === "paid";
               return (
-                <tr key={b.id} style={{ borderBottom: "1px solid #F9F0F2" }}>
+                <tr key={b.id} style={{ borderBottom: "1px solid #F8FAFC" }}>
                   <td
                     style={{
                       padding: "14px 0",
                       fontSize: 14,
-                      color: "#2C1820",
+                      color: "#0F172A",
                     }}
                   >
                     {b.startDate ? formatDateVN(b.startDate) : "—"}
@@ -243,7 +243,7 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
                         style={{
                           width: 80,
                           height: 6,
-                          background: "#F4D8DE",
+                          background: "#E2E8F0",
                           borderRadius: 99,
                           overflow: "hidden",
                         }}
@@ -273,7 +273,7 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
                       padding: "14px 16px 14px 0",
                       fontSize: 14,
                       fontWeight: 600,
-                      color: "#2C1820",
+                      color: "#0F172A",
                     }}
                   >
                     {formatMoneyVND(b.totalAmount)}
@@ -296,7 +296,7 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                       <Link
                         href={`/bills/${b.id}`}
-                        style={{ fontSize: 13, fontWeight: 600, color: "#E8788A", textDecoration: "none" }}
+                        style={{ fontSize: 13, fontWeight: 600, color: "#2563EB", textDecoration: "none" }}
                       >
                         Xem →
                       </Link>

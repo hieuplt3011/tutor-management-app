@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { auth } from "../../../auth";
 import { redirect } from "next/navigation";
-import DashboardContent from "@/components/dashboard/DashboardContent";
+import DashboardClient from "@/components/dashboard/DashboardClient";
 
 export const metadata: Metadata = { title: "Tổng quan | MyClass" };
 
@@ -11,5 +11,5 @@ export default async function HomePage() {
   const session = await auth();
   if (!session) redirect("/signin");
 
-  return <DashboardContent />;
+  return <DashboardClient />;
 }
