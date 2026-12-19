@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Pencil, Plus, Trash2, Users, X } from "lucide-react";
+import { CopyPlus, Pencil, Plus, Trash2, Users, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
@@ -18,6 +18,7 @@ import CriteriaEditor from "./CriteriaEditor";
 import { STUDENT_COLORS } from "@/lib/student-colors";
 import { formatMoneyVND, vnDayName } from "@/lib/time";
 import { cn } from "@/lib/utils";
+import { findSlotOverlap } from "@/lib/validations";
 
 const inputCls =
   "h-10 w-full rounded-xl border border-input bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -30,7 +31,37 @@ function scheduleText(slots: Slot[]) {
   const sorted = [...slots].sort(
     (a, b) => DAY_ORDER.indexOf(a.dayOfWeek) - DAY_ORDER.indexOf(b.dayOfWeek) || a.startTime.localeCompare(b.startTime)
   );
-  return sorted.map((s) => `${vnDayName(s.dayOfWeek)} ${s.startTime}–${s.endTime}`).join(" · ");
+  // One entry per day, its shifts side by side: "T7 08:00–09:30, 14:00–15:30 · CN 08:00–09:30".
+  const days: string[] = [];
+  let lastDay: number | null = null;
+  for (const s of sorted) {
+    const time = `${s.startTime}–${s.endTime}`;
+    if (s.dayOfWeek === lastDay) days[days.length - 1] += `, ${time}`;
+    else days.push(`${vnDayName(s.dayOfWeek)} ${time}`);
+    lastDay = s.dayOfWeek;
+  }
+  return days.join(" · ");
+}
+
+function toMinutes(t: string) {
+  const [h, m] = t.split(":").map(Number);
+  return h * 60 + m;
+}
+
+function fromMinutes(min: number) {
+  const m = Math.min(Math.max(min, 0), 23 * 60 + 59);
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+
+/** A second shift on the same day: starts when this one ends, same length. */
+function nextShift(s: Slot): Slot {
+  const length = Math.max(toMinutes(s.endTime) - toMinutes(s.startTime), 30);
+  const start = toMinutes(s.endTime);
+  return { dayOfWeek: s.dayOfWeek, startTime: fromMinutes(start), endTime: fromMinutes(start + length) };
+}
+
+function dayLabel(d: number) {
+  return d === 0 ? "Chủ nhật" : `Thứ ${d + 1}`;
 }
 
 function ClassDialog({
@@ -66,6 +97,11 @@ function ClassDialog({
     e.preventDefault();
     if (!name.trim()) return toast.error("Nhập tên lớp");
     if (slots.some((s) => s.startTime >= s.endTime)) return toast.error("Giờ kết thúc phải sau giờ bắt đầu");
+    const overlap = findSlotOverlap(slots);
+    if (overlap) {
+      const [a, b] = overlap;
+      return toast.error(`${dayLabel(a.dayOfWeek)}: ca ${a.startTime}–${a.endTime} và ${b.startTime}–${b.endTime} bị trùng giờ`);
+    }
     saveClass(
       { id: id ?? undefined, input: { name: name.trim(), feePerLesson: fee ?? 0, color, schedules: slots } },
       {
@@ -119,23 +155,35 @@ function ClassDialog({
             </div>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <FieldLabel>Lịch học hằng tuần</FieldLabel>
             <div className="space-y-2">
               {slots.map((s, i) => (
-                <div key={i} className="flex items-center gap-2">
+                <div key={i} className="flex flex-wrap items-center gap-2 rounded-xl border border-border p-2 sm:flex-nowrap sm:border-0 sm:p-0">
                   <select
                     aria-label="Thứ"
-                    className="h-10 rounded-xl border border-input bg-white px-2 text-sm"
+                    className="h-10 min-w-0 flex-1 rounded-xl border border-input bg-white px-2 text-sm sm:flex-none"
                     value={s.dayOfWeek}
                     onChange={(e) => updateSlot(i, { dayOfWeek: Number(e.target.value) })}
                   >
-                    {DAY_ORDER.map((d) => <option key={d} value={d}>{d === 0 ? "Chủ nhật" : `Thứ ${d + 1}`}</option>)}
+                    {DAY_ORDER.map((d) => <option key={d} value={d}>{dayLabel(d)}</option>)}
                   </select>
-                  <input aria-label="Bắt đầu" type="time" className="h-10 rounded-xl border border-input bg-white px-2 text-sm" value={s.startTime} onChange={(e) => updateSlot(i, { startTime: e.target.value })} />
-                  <span className="text-muted-foreground">–</span>
-                  <input aria-label="Kết thúc" type="time" className="h-10 rounded-xl border border-input bg-white px-2 text-sm" value={s.endTime} onChange={(e) => updateSlot(i, { endTime: e.target.value })} />
-                  <button type="button" aria-label="Xoá buổi" onClick={() => setSlots((x) => x.filter((_, j) => j !== i))} className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted">
+                  {/* Times get their own line on phones so the inputs stay readable. */}
+                  <div className="order-last flex w-full items-center gap-2 sm:order-none sm:w-auto sm:flex-1">
+                    <input aria-label="Bắt đầu" type="time" className="h-10 min-w-0 flex-1 rounded-xl border border-input bg-white px-2 text-sm" value={s.startTime} onChange={(e) => updateSlot(i, { startTime: e.target.value })} />
+                    <span className="text-muted-foreground">–</span>
+                    <input aria-label="Kết thúc" type="time" className="h-10 min-w-0 flex-1 rounded-xl border border-input bg-white px-2 text-sm" value={s.endTime} onChange={(e) => updateSlot(i, { endTime: e.target.value })} />
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Thêm ca cùng ngày"
+                    title="Thêm ca cùng ngày"
+                    onClick={() => setSlots((x) => [...x.slice(0, i + 1), nextShift(s), ...x.slice(i + 1)])}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-primary hover:bg-muted"
+                  >
+                    <CopyPlus size={16} />
+                  </button>
+                  <button type="button" aria-label="Xoá buổi" onClick={() => setSlots((x) => x.filter((_, j) => j !== i))} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted">
                     <X size={16} />
                   </button>
                 </div>
@@ -151,6 +199,11 @@ function ClassDialog({
               >
                 <Plus size={14} /> Thêm buổi trong tuần
               </Button>
+              {slots.length > 0 && (
+                <p className="text-xs text-muted-foreground">
+                  Dạy 2 ca trong một ngày? Bấm <CopyPlus size={12} className="inline align-[-2px]" /> ở ngày đó để thêm ca.
+                </p>
+              )}
             </div>
           </div>
 

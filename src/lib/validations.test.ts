@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   billSchema,
   billUpdateSchema,
+  classSchema,
   dateStr,
+  findSlotOverlap,
   pushSubscriptionSchema,
   scheduleSchema,
   sessionUpdateSchema,
@@ -77,6 +79,43 @@ describe("scheduleSchema", () => {
     expect(scheduleSchema.safeParse({ dayOfWeek: 6, startTime: "08:00", endTime: "09:00" }).success).toBe(true);
     expect(scheduleSchema.safeParse({ dayOfWeek: 7, startTime: "08:00", endTime: "09:00" }).success).toBe(false);
     expect(scheduleSchema.safeParse({ dayOfWeek: -1, startTime: "08:00", endTime: "09:00" }).success).toBe(false);
+  });
+});
+
+describe("class schedules", () => {
+  const cls = (schedules: { dayOfWeek: number; startTime: string; endTime: string }[]) =>
+    classSchema.safeParse({ name: "IELTS", feePerLesson: 100000, schedules });
+
+  it("allows two shifts on the same day when they don't overlap", () => {
+    expect(cls([
+      { dayOfWeek: 6, startTime: "08:00", endTime: "09:30" },
+      { dayOfWeek: 6, startTime: "14:00", endTime: "15:30" },
+    ]).success).toBe(true);
+  });
+
+  it("allows back-to-back shifts", () => {
+    expect(cls([
+      { dayOfWeek: 6, startTime: "08:00", endTime: "09:30" },
+      { dayOfWeek: 6, startTime: "09:30", endTime: "11:00" },
+    ]).success).toBe(true);
+  });
+
+  it("rejects overlapping or duplicate shifts on the same day", () => {
+    expect(cls([
+      { dayOfWeek: 6, startTime: "08:00", endTime: "09:30" },
+      { dayOfWeek: 6, startTime: "09:00", endTime: "10:00" },
+    ]).success).toBe(false);
+    expect(cls([
+      { dayOfWeek: 2, startTime: "18:00", endTime: "19:30" },
+      { dayOfWeek: 2, startTime: "18:00", endTime: "19:30" },
+    ]).success).toBe(false);
+  });
+
+  it("ignores the same times on different days", () => {
+    expect(findSlotOverlap([
+      { dayOfWeek: 2, startTime: "18:00", endTime: "19:30" },
+      { dayOfWeek: 4, startTime: "18:00", endTime: "19:30" },
+    ])).toBeNull();
   });
 });
 
