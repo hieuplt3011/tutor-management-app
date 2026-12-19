@@ -42,6 +42,24 @@ export const scheduleSchema = z.object({
   endTime: timeStr,
 });
 
+type WeeklySlot = { dayOfWeek: number; startTime: string; endTime: string };
+
+/**
+ * First pair of weekly slots that overlap on the same day, or null. A class may have several
+ * shifts on one day (e.g. 08:00–09:30 and 14:00–15:30) as long as their times don't overlap;
+ * back-to-back shifts (one ends 09:30, the next starts 09:30) are fine.
+ */
+export function findSlotOverlap<T extends WeeklySlot>(slots: T[]): [T, T] | null {
+  for (let i = 0; i < slots.length; i++) {
+    for (let j = i + 1; j < slots.length; j++) {
+      const a = slots[i];
+      const b = slots[j];
+      if (a.dayOfWeek === b.dayOfWeek && a.startTime < b.endTime && b.startTime < a.endTime) return [a, b];
+    }
+  }
+  return null;
+}
+
 export const billSchema = z.object({
   studentId: z.number().int().positive(),
   sessionCount: z.number().int().positive("Số buổi phải lớn hơn 0"),
@@ -111,7 +129,8 @@ export const classSchema = z.object({
   color: z.string().nullable().optional(),
   schedules: z
     .array(scheduleSchema.refine((s) => s.startTime < s.endTime, "Giờ kết thúc phải sau giờ bắt đầu"))
-    .max(21),
+    .max(21)
+    .refine((slots) => findSlotOverlap(slots) === null, "Hai ca trong cùng một ngày bị trùng giờ"),
 });
 
 export const criterionSchema = z
